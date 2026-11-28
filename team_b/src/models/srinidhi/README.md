@@ -1,24 +1,58 @@
-# Srinidhi Jaya Revanth Srirangarajapally
+# B-SR1 and B-SR2 replay imitation
 
-**Primary responsibility:** Replay/demonstration provenance, imitation, splits and citations.
+Srinidhi Jaya Revanth's B-SR1 linear ranker and B-SR2 MLP learn to score legal actions from recorded player choices. Both use masked cross-entropy and keep every decision from an episode in the same data split. See the [24-replay results](../../../experiments/revanth-24-replay-results.md) for measured move agreement and best-of-three results.
 
-| ID | Planned architecture |
-| --- | --- |
-| B-SR1 | Linear contextual behavior-cloning policy |
-| B-SR2 | Small MLP behavior-cloning policy |
+## Reproduce the training run
 
-**Objective:** Masked cross-entropy on demonstrator selections, held out by complete game/match.
+Run these commands from the repository root in a Python 3.11 or 3.12 virtual environment. The original CPU run used PyTorch 2.14.0.
 
-## Tasks
+```sh
+python -m pip install -r team_b/src/models/srinidhi/requirements.txt
+python -m unittest discover -s team_b/src/models/srinidhi/tests
+python -m team_b.src.models.srinidhi smoke --out team_b/outputs/srinidhi-smoke
+```
 
-- **Days 1-2:** Verify replay access Day 1; use own-team demonstrations if unavailable by Day 2 morning; visibility audit and split.
-- **Days 3-4:** Fit pair; B-SR1 upload Day 4; evaluate held-out imitation and game results separately.
-- **Days 5-7:** B-SR2 upload Day 5; coverage/teacher limits; methods, citation checks and presentation.
+Place only the 24 original episode JSONs in `team_b/data/raw/srinidhi-replays24`. Download them from the [October 19 Playground episode dataset](https://www.kaggle.com/datasets/kaggle/the-pokemon-company-ptcg-ai-battle-challenge-playground-episodes-2026-10-19).
 
-## Handoff and evidence
+```text
+125022509 125022573 125022654 125022669 125022675 125022688
+125022690 125022701 125022704 125022743 125022744 125022792
+125022825 125022862 125022873 125022952 125022961 125023017
+125023086 125023115 125023121 125023125 125023126 125023127
+```
 
-Implement both modules behind the team's candidate-scoring contract. Specify supported contexts, targets, loss, train/validation/held-out match groups, normalization and compute budget. Keep a valid full-response adapter for other decisions.
+```sh
+python -m team_b.src.models.srinidhi extract team_b/data/raw/srinidhi-replays24 \
+  --source kaggle-replay \
+  --source-ref https://www.kaggle.com/datasets/kaggle/the-pokemon-company-ptcg-ai-battle-challenge-playground-episodes-2026-10-19 \
+  --out team_b/data/processed/srinidhi-decisions.jsonl
+python -m team_b.src.models.srinidhi train \
+  --dataset team_b/data/processed/srinidhi-decisions.jsonl \
+  --epochs 12 --batch-size 96 --learning-rate 0.004 --seed 268 --device cpu \
+  --out team_b/outputs/srinidhi-replays24
+```
 
-For linear models include state-option interaction features when needed; an additive state-only constant cannot change the option ranking. For actor-critic/value models name the actual training objective: supervised warm starts are not automatically PPO/DQN. Compare the deployed policies as well as fitting metrics.
+The original extraction produced 7,919 decisions under schema `cabt-bc-v2`. The training output contains `linear.npz`, `mlp.npz`, and `training_metrics.json`, including the episode split and held-out metrics. Local dependencies and hardware can affect the resulting weights.
 
-Update the model registry, measured experiment log, official submission register and actual contributions. Supply architecture diagrams/configs, artifacts and reproducible commands. These files are placeholders; no implementation, training or performance is claimed.
+## Evaluate and package
+
+Use the official sample deck at `team_b/data/raw/deck_sample.csv` as described in the [Team B setup](../../../README.md). The standalone evaluator below uses the Kaggle environment and its starter policy. The reported benchmark used Team B's native runner and heuristic-v1 instead, with the sample deck on both sides and policy seeds 7 and 8.
+
+```sh
+python -m pip install -r team_b/src/models/srinidhi/requirements-sim.txt
+python -m team_b.src.models.srinidhi evaluate \
+  --deck team_b/data/raw/deck_sample.csv --opponent starter --matches 12 \
+  --candidate team_b/outputs/srinidhi-replays24/linear.npz \
+  --candidate team_b/outputs/srinidhi-replays24/mlp.npz \
+  --out team_b/outputs/srinidhi-replays24/matches.json
+python -m team_b.src.models.srinidhi pack \
+  --deck team_b/data/raw/deck_sample.csv \
+  --checkpoint team_b/outputs/srinidhi-replays24/linear.npz \
+  --out team_b/outputs/srinidhi-replays24/B-SR1.tar.gz
+python -m team_b.src.models.srinidhi pack \
+  --deck team_b/data/raw/deck_sample.csv \
+  --checkpoint team_b/outputs/srinidhi-replays24/mlp.npz \
+  --out team_b/outputs/srinidhi-replays24/B-SR2.tar.gz
+```
+
+The packager copies `kaggle_main.py` to `main.py` inside the archive and runs a callback preflight. The archived Python files for the original B-SR1 and B-SR2 uploads match this source. Each original archive has its own SHA-256 and Kaggle submission ID. Rebuilt tar archives can have different hashes due to archive metadata and model retraining.
