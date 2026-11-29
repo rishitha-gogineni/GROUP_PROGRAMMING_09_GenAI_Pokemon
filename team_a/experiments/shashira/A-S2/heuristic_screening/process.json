@@ -1,0 +1,11 @@
+{
+  "returncode": 0,
+  "timed_out": false,
+  "error": null,
+  "command": [
+    "/usr/local/bin/python3",
+    "/home/claude/rishitha-gogineni/group_programming_09_genai_pokemon/team_a/scripts/evaluate.py",
+    "--worker",
+    "/tmp/claude-0/-home-claude/004bf9c7-8303-5adf-bcdb-fe9e4e538386/scratchpad/h2h/as2_vs_heuristic/job.json"
+  ]
+}
