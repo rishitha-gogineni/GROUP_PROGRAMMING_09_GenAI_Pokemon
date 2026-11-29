@@ -1,0 +1,56 @@
+{
+  "run_id": "20261124T035857Z_5f9c3b29",
+  "team": "GROUP_PROGRAMMING_09_a",
+  "agent": "A-J1_Linear_Policy",
+  "protocol_id": "b5071f213a05c0f8ee5327291a90c82f7b7099d637cce01fb5452758cfaf2f8e",
+  "runtime_id": "9f51ad198a2a293ea5615df6a38654767c52eafbba358f8a671277eada6ffb73",
+  "runtime": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "packages": {
+      "numpy": "2.4.6",
+      "torch": "2.14.1+cpu",
+      "scipy": "1.16.3",
+      "scikit-learn": "1.6.1",
+      "matplotlib": "3.10.0"
+    }
+  },
+  "candidate_archive_sha256": "eb25c869789a67bbea186d4f35f431ce8b5833a66bd9d642dce64a754845c939",
+  "candidate_package": {
+    "unpacked_bytes": 112556,
+    "files": {
+      "deck.csv": "42068a1803902756badcfd418f6f348b7901365a281d78af0692cbf2589f0799",
+      "main.py": "609e8e9ed04833c931c3bf2142c4fc10b3db0864560a9d24dfa06f53d343f4a5",
+      "model.json": "bde3146edfb059ba36c4b60a83d3bb6cb34d7018decd8cb42abeb9ca5b9c4217",
+      "team_a/__init__.py": "e27d8a22d50209429e4b5497ce7891889df7d926581a3dd625831cf029d9c065",
+      "team_a/src/__init__.py": "62dba03a7b65ab89725c990ea4ae0c340a9d435be28d3ce1afb41ed40504c701",
+      "team_a/src/contracts.py": "e4af7adad4c4f6cef0b2eff0c861287190a9b5777a24e9b78bf0fa13a6ffe95a",
+      "team_a/src/features.py": "187d960ef1637a002015bbe90116ab493f74e8261743bdd152b092fb0218499e",
+      "team_a/src/heuristic.py": "ac7664d10039163305a3d16f39365dd8aea94980c49508c70df85f111ff07911",
+      "team_a/src/models/__init__.py": "9d52212a1b6d2f6704e9f7387dcc0d497dd532509973a372afe7c4f2a7f158e6",
+      "team_a/src/models/jiayi/__init__.py": "7553923533dba2e87e00b324616d40c05d73e22171919f46eabf07a1f1600d40",
+      "team_a/src/models/jiayi/agents.py": "f5db30490b5addbb2bb3acd13b58e59d16094077a2a0d277ff11b864804fda17",
+      "team_a/src/models/jiayi/model_1.py": "14721aac9a3b0cd4a48eaa3e1711e132c81733d9c6e2c6d3af962d04ab51f616",
+      "team_a/src/models/jiayi/policy.py": "f5d3204ed08a7ca43a43f754a35dbe7698e1aecf6b90c9581b6b0944e793630f",
+      "team_a/src/models/rishitha/__init__.py": "5df7ec14f7956cc11cc0cc90069765bf115caaa921743880d51550f0b75387e4",
+      "team_a/src/models/rishitha/ar1/__init__.py": "0dd93c77dd81077f3b22ee74e1d9e42ec8355ce1ccb1c151cbdc088334f808d1",
+      "team_a/src/models/rishitha/ar1/features.py": "43a27980b809956721e21627a54fd9f96932106e503bc233af90634dffc86157"
+    }
+  },
+  "candidate_deck_raw_sha256": "42068a1803902756badcfd418f6f348b7901365a281d78af0692cbf2589f0799",
+  "canonical_deck_sha256": "c3d72ecd696951d73dbb99a1b575e2bd185b43b0f2da02f3e25be664bc68d34c",
+  "sdk_files": {
+    "cg/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cg/api.py": "593f1298e52a635f90f8f505a52113e9af114f444c293404e37906f18ee06ced",
+    "cg/cg.dll": "e084185a17fa1487ee5ffec5cff828d120278f03547838031e2d70bb2a8811fe",
+    "cg/game.py": "2558b876af5990b8648ecd8030456bf34bd0f8e4a7251e32a2c074f848a897da",
+    "cg/libcg-arm64.so": "95628f0bd20ac5e6f1e142c88cd52c9dc7361f9c371b5599f63b27c110892545",
+    "cg/libcg.dylib": "da53cb331277cc8aa0a6181da28afeea28ae2f205372c234eca4a5c9cf3f4672",
+    "cg/libcg.so": "c699020e086eede189c445c7abf9d891a60005ceec6eb91dccd5bbdcd3c0de22",
+    "cg/sim.py": "e83ca04300990267cd04385fb98ded670b517dfceb481a2bfa63ff433e2946ff",
+    "cg/utils.py": "60f29665cee0a88525d6f0383bc45959a6262d16fe35ef380aece1e0ea13c49b",
+    "deck.csv": "42068a1803902756badcfd418f6f348b7901365a281d78af0692cbf2589f0799",
+    "main.py": "cd434298ffc02788d8be9621e576687da7cdc1fe4be731e34ad686c6b9d8367a"
+  }
+}
