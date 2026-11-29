@@ -1,0 +1,17 @@
+{
+  "model_id": "A-J1",
+  "owner": "Jiayi Liang",
+  "archive_filename_shown": "A-J1_Linear_Policy.tar.gz",
+  "common_evaluation_run_id": "20261124T035857Z_5f9c3b29",
+  "local_evaluated_archive_sha256": "eb25c869789a67bbea186d4f35f431ce8b5833a66bd9d642dce64a754845c939",
+  "remote_archive_sha256": null,
+  "submission_id": null,
+  "submitted_at_utc": null,
+  "kaggle_status_shown": "Complete",
+  "observed_skill_rating": 271.7,
+  "rating_observed_at_utc": "2026-11-27T20:08:12Z",
+  "rating_uncertainty": null,
+  "evidence": "../A-J1-J2/Kaggle_AJ1_AJ2.png",
+  "rating_history": "rating_observations.csv",
+  "notes": "Historical screenshot observation. Observation time is carried forward from the existing submission register. The screenshot shows a relative upload age; the absolute upload time and submission ID are unavailable."
+}

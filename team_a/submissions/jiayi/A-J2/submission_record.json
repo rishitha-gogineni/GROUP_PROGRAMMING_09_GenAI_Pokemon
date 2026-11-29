@@ -1,0 +1,17 @@
+{
+  "model_id": "A-J2",
+  "owner": "Jiayi Liang",
+  "archive_filename_shown": "A-J2_MLP_Policy.tar.gz",
+  "common_evaluation_run_id": "20261124T040209Z_b4e403e7",
+  "local_evaluated_archive_sha256": "a1b0f307ea2da29c9b306724e550637abbba1a567efb10b3cb8853781cebc56a",
+  "remote_archive_sha256": null,
+  "submission_id": null,
+  "submitted_at_utc": null,
+  "kaggle_status_shown": "Complete",
+  "observed_skill_rating": 313.5,
+  "rating_observed_at_utc": null,
+  "rating_uncertainty": null,
+  "evidence": "../A-J1-J2/Kaggle_AJ1_AJ2.png",
+  "rating_history": "rating_observations.csv",
+  "notes": "Historical screenshot observation. Absolute observation time is absent from the existing submission register. The screenshot shows a relative upload age; the absolute upload time and submission ID are unavailable."
+}

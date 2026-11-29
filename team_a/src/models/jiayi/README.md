@@ -45,7 +45,45 @@ PYTHONDONTWRITEBYTECODE=1 python -m unittest team_a.src.models.jiayi.test_infere
 
 [self_play.py](self_play.py) assigns terminal rewards from the acting player's seat (+1 for a win, −1 for a loss, and 0 for a draw). The shaping diagnostic adds the change in normalized visible prize lead scaled by 0.25, with zero terminal potential. The [executed self-play notebook](../../../notebooks/jiayi/AJ1_AJ2_Policy_Self_Play.ipynb) uses seeds 61000–61003 and 10% uniform legal exploration mixed with policy sampling. It completed four battles per architecture with zero invalid responses or engine rejections. Both reward schemes were applied to the same trajectories, so the experiment measures how the reward signal changes without testing the effect of shaping on trained playing strength.
 
-Run the self-play notebook from the repository in a Linux environment with `PTCG_SDK_DIR` pointing to the official SDK and sample deck.
+### Prepare the self-play ZIPs for Colab
+
+Use a fresh Linux x86_64 Colab runtime with pandas and IPython available. The policy loaders and battle runner use the Python standard library and the official native SDK.
+
+**Team A code and checkpoints.** From the repository root, run this command to archive the required files from the checked-out commit.
+
+```bash
+git archive --format=zip --output=jiayi_team_a_selfplay.zip HEAD \
+  team_a/__init__.py team_a/configs/evaluation.json \
+  team_a/src/{__init__,common_runtime,contracts,features,heuristic,heuristic_runner}.py \
+  team_a/src/models/__init__.py \
+  team_a/src/models/rishitha/{__init__.py,ar1/__init__.py,ar1/features.py} \
+  team_a/src/models/jiayi/{__init__.py,model_1.py,model_2.py,policy.py,self_play.py,aj1_bc.json,aj2_bc.json}
+```
+
+The shared feature wrapper uses Rishitha's frozen A-R1 encoder. Keep `team_a/` at the ZIP root. The notebook extracts to `/content/`, so the config is at `/content/team_a/configs/evaluation.json` and both checkpoints are at `/content/team_a/src/models/jiayi/{aj1_bc.json,aj2_bc.json}`.
+
+**Official SDK and sample deck.** Download and unpack the competition ZIP privately. Find the innermost `sample_submission/` directory that contains both `cg/` and the official `deck.csv`. The original competition ZIP nests this directory at `sample_submission/sample_submission/sample_submission/`. Use the [Kaggle competition Data page](https://www.kaggle.com/competitions/the-pokemon-company-ptcg-ai-battle-challenge-playground/data).
+
+From the repository root, set the local sample directory and package its unmodified SDK and deck.
+
+```bash
+sample_dir=/absolute/path/to/the/innermost/sample_submission
+sdk_zip="$PWD/ptcg_sdk.zip"
+(cd "$sample_dir" && python3 -m zipfile -c "$sdk_zip" cg deck.csv)
+```
+
+Keep this ZIP for your own authorized runtime and keep the competition assets out of Git and shared uploads. Its root must contain `deck.csv` and `cg/`, including `cg/libcg.so`, `cg/game.py`, `cg/sim.py`, and the rest of the SDK package. The notebook extracts to `/content/ptcg_sdk/`, with the deck at `/content/ptcg_sdk/deck.csv` and SDK modules under `/content/ptcg_sdk/cg/`.
+
+**Check and upload.** Verify both ZIPs before uploading.
+
+```bash
+unzip -t jiayi_team_a_selfplay.zip
+unzip -Z1 jiayi_team_a_selfplay.zip
+unzip -t ptcg_sdk.zip
+unzip -Z1 ptcg_sdk.zip
+```
+
+Check the listed paths against the layouts above. If a path starts with an extra enclosing directory, rebuild the ZIP from the indicated directory. Upload both files to the Colab Files pane so they are available at `/content/jiayi_team_a_selfplay.zip` and `/content/ptcg_sdk.zip`, then run the setup cell. The common evaluation notebook takes its own inputs, the original official competition ZIP and one agent `.tar.gz` per run.
 
 ## Evaluate callable agents in Colab
 
@@ -94,4 +132,4 @@ To reproduce the benchmark, run [06_Common_Agent_Evaluation.ipynb](../../../note
 
 ## Kaggle submission status
 
-The Kaggle screenshot shows both submissions as Complete, with Skill Ratings of 271.7 for A-J1 and 313.5 for A-J2. The [submission register](../../../submissions/register.csv) records these observations. [Kaggle screenshot](../../../submissions/jiayi/A-J1-J2/Kaggle_AJ1_AJ2.png).
+The Kaggle screenshot shows both submissions as Complete, with Skill Ratings of 271.7 for A-J1 and 313.5 for A-J2. The [submission register](../../../submissions/register.csv) records these observations. [Submission records and rating history](../../../submissions/jiayi/README.md).
