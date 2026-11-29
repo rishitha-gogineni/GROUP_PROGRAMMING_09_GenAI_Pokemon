@@ -12,3 +12,7 @@ Use IEEE or APA consistently. Write actual methods and findings, not planned acc
 8. Conclusion, limitations and evidence-based future work; references.
 
 Sadaf edits; all owners draft their own methods/results; Rishitha/Chelsi own official evidence; Srinidhi checks citations. Begin Days 1-3, finish results Days 5-6, verify Day 7.
+
+## Member sections
+
+* [Rishitha Gogineni: methods and results](sections/rishitha/Methods_and_Results.txt) covers A-R1, A-R2, the common evaluation and the energy attachment pilot. It includes five comparison tables, limitations and links to the supporting experiment records. This is a contributed section for integration into the combined academic report.

@@ -61,4 +61,6 @@ Official input ZIPs, SDK binaries, decks and generated submission archives stay 
 
 ## Remaining group work
 
+[Rishitha's methods and results section](../docs/report/sections/rishitha/Methods_and_Results.txt) is available for the combined report. It covers the two scorers, common benchmark, energy pilot and limitations.
+
 Complete pending models and common comparisons, reconcile member registers with evidence, select finalists, capture course-cutoff results, and finish the combined report, presentation and individual peer reviews. [Actual contributions](../docs/contributions.csv), [report outline](../docs/report/) and [slide requirements](../docs/slides/).
