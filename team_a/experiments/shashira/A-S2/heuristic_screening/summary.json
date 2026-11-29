@@ -1,0 +1,23 @@
+{
+  "unit": "individual_battle",
+  "phase": "evaluation",
+  "requested_battles": 40,
+  "recorded_battles": 40,
+  "valid_battles": 40,
+  "win": 15,
+  "loss": 25,
+  "draw": 0,
+  "error": 0,
+  "unknown_result": 0,
+  "win_rate": 0.375,
+  "score_rate": 0.375,
+  "win_rate_wilson_95": [
+    0.24222979167233266,
+    0.5296756086269889
+  ],
+  "local_checks_passed": true,
+  "invalid_responses": 0,
+  "engine_rejections": 0,
+  "game_policy_usage": {},
+  "notes": "Rates use valid completed battles. Draws count as non-wins in the binary Wilson interval and half a point in score_rate. The interval does not adjust for game dependence. max_decision_ms measures either agent. Usage excludes synthetic contract calls but includes game deck callbacks. Native RNG control is unverified."
+}
