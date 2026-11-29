@@ -47,6 +47,74 @@ PYTHONDONTWRITEBYTECODE=1 python -m unittest team_a.src.models.jiayi.test_infere
 
 Run the self-play notebook from the repository in a Linux environment with `PTCG_SDK_DIR` pointing to the official SDK and sample deck.
 
+### Run self-play in Colab
+
+#### Prepare both ZIPs in a Colab CPU runtime
+
+Create a separate preparation notebook in Google Colab and connect to a Linux CPU runtime. Get the two input archives through your browser and upload them to `/content/` using the Colab **Files** pane.
+
+1. In GitHub, open `GROUP_PROGRAMMING_09_GenAI_Pokemon` at the revision that contains Jiayi’s fitted weights and self-play code. Use **Code → Download ZIP**, then upload that repository ZIP as `repository_source.zip`.
+2. On the official Kaggle competition’s **Data** tab, download the competition ZIP and upload it as `kaggle_data.zip`.
+
+Run this code in the preparation notebook. It finds the repository’s `team_a/` directory and the innermost official `sample_submission/` that contains both `cg/libcg.so` and `deck.csv`.
+
+```python
+from pathlib import Path
+from shutil import make_archive
+from tempfile import TemporaryDirectory
+from zipfile import ZIP_DEFLATED, ZipFile
+
+content = Path('/content')
+
+with TemporaryDirectory(dir=content) as work_dir:
+    repo_root = Path(work_dir) / 'repository'
+    kaggle_root = Path(work_dir) / 'kaggle'
+    with ZipFile(content / 'repository_source.zip') as source:
+        source.extractall(repo_root)
+    with ZipFile(content / 'kaggle_data.zip') as source:
+        source.extractall(kaggle_root)
+
+    team_dirs = [
+        path for path in repo_root.rglob('team_a')
+        if (path / 'src/models/jiayi/aj1_bc.json').is_file()
+        and (path / 'src/models/jiayi/aj2_bc.json').is_file()
+        and (path / 'src/models/jiayi/self_play.py').is_file()
+    ]
+    assert len(team_dirs) == 1, 'Expected one team_a/ with the Jiayi weights and self-play code.'
+    make_archive(str(content / 'jiayi_team_a_selfplay'), 'zip',
+                 root_dir=team_dirs[0].parent, base_dir='team_a')
+
+    sdk_dirs = [
+        path for path in kaggle_root.rglob('sample_submission')
+        if (path / 'cg/libcg.so').is_file() and (path / 'deck.csv').is_file()
+    ]
+    assert sdk_dirs, 'Could not find sample_submission/ with cg/libcg.so and deck.csv.'
+    sdk_dir = max(sdk_dirs, key=lambda path: len(path.parts))
+    with ZipFile(content / 'ptcg_sdk.zip', 'w', compression=ZIP_DEFLATED) as sdk_zip:
+        sdk_zip.write(sdk_dir / 'deck.csv', 'deck.csv')
+        sdk_zip.write(sdk_dir / 'cg', 'cg')
+        for path in (sdk_dir / 'cg').rglob('*'):
+            sdk_zip.write(path, path.relative_to(sdk_dir))
+```
+
+`jiayi_team_a_selfplay.zip` contains the full `team_a/` tree at its root, including the model weights, self-play code, shared features, and simulator dependencies. `ptcg_sdk.zip` contains `cg/` and `deck.csv` directly at its root, with no `sample_submission/` wrapper. The original Kaggle Data ZIP is the input archive. Kaggle submission `.tar.gz` archives package agents for submission.
+
+Run this in a second preparation cell to download both ZIPs. You can also download each file from the Colab **Files** pane.
+
+```python
+from google.colab import files
+
+files.download('/content/jiayi_team_a_selfplay.zip')
+files.download('/content/ptcg_sdk.zip')
+```
+
+#### Run the self-play notebook in Colab
+
+1. Upload `AJ1_AJ2_Policy_Self_Play.ipynb` to Colab and connect to a Linux CPU runtime.
+2. If the execution runtime already has both prepared ZIPs in `/content/`, use them there. Otherwise, upload the two downloaded ZIPs to `/content/` through the **Files** pane, keeping their filenames.
+3. Run the notebook’s existing first code cell. It extracts `team_a/` into `/content/team_a/` and the SDK into `/content/ptcg_sdk/`. Verify that it prints `Self-play environment ready!`.
+4. Run the remaining cells in order, then use **File → Download → Download .ipynb** to save the executed notebook.
+
 ## Evaluate callable agents in Colab
 
 Open [AJ1_AJ2_Policy_Evaluation.ipynb](../../../notebooks/jiayi/AJ1_AJ2_Policy_Evaluation.ipynb) in a Linux Colab runtime with the repository and official SDK available. Set `REPO_DIR` and `SDK_DIR` in its first code cell (or the `PTCG_REPO_DIR` and `PTCG_SDK_DIR` environment variables). The SDK directory must contain `cg/` and the official `deck.csv`. Run all cells and save the executed notebook. Native evaluation is intentionally blocked on macOS.
