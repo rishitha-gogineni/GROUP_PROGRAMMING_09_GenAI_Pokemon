@@ -1,0 +1,16 @@
+{
+  "purpose": "Offline fit of A-S1 and A-S2 to heuristic option scores (supervised warm start)",
+  "command": "python -m team_a.src.models.shashira.train --source team_a/experiments/rishitha/ar1_linear --output team_a/src/models/shashira --results team_a/experiments/shashira/training --seed 42",
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "seed": 42,
+  "epochs": 200,
+  "data_source": "team_a/experiments/rishitha/ar1_linear/training (collection run 20261122T002608Z_bd91a79d, teacher A-HEUR-01)",
+  "split": "210/45/45 games by game_id, unchanged from Rishitha's dataset_manifest.json",
+  "model_selection": "Lowest validation RMSE epoch; held-out games used only for the final report",
+  "artifact_sha256": {
+    "a_s1.json": "dc28869431b1ff7c8caea36c0c11a5f4c362a144758d815a38cbd890284ffe11",
+    "a_s2.json": "7bc50d61118f78b996082cab33af221e5ecdb8e0c60fe229d094533a18a5cce5"
+  }
+}
