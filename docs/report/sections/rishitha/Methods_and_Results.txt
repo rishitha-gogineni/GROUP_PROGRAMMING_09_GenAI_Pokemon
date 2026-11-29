@@ -1,0 +1,163 @@
+METHODS AND RESULTS FOR THE POKEMON TCG AGENTS
+Rishitha Gogineni
+Group 9 | DATA 266 | Team A
+
+We compared a linear action scorer, A-R1, with a small multilayer perceptron, A-R2, using the same heuristic demonstrations and feature representation. A-R2 improved agreement with the teacher's highest scoring actions, but the gameplay experiments did not establish that it was stronger. A separate energy attachment rule also failed to show a consistent improvement.
+
+1. METHODS
+
+1.1 Demonstration data and processing
+
+We collected demonstrations from 300 fresh games between the heuristic agent and a random opponent. The collection contained 3,346 accepted decisions. Removing 256 forced choices left 3,090 decisions for learning. Complete games were assigned to training, validation and held out groups before fitting: 210 games with 2,161 decisions, 45 games with 539 decisions, and 45 games with 390 decisions, respectively. Both winning and losing games were eligible. The earlier heuristic demonstration set was not reused. A-R2 reused the exact A-R1 data groups rather than collecting or splitting the data again. [1, 2]
+
+The shared encoder, ar1-visible-v1, produces 375 features for each legal candidate. These describe action type, printed damage, visible health and board areas, together with interactions between action type and visible state variables such as turn, bench size, card counts and attached energy. Hidden opponent card identities, teacher labels, game outcomes and option position are excluded from the inputs. Normalization was fitted on training candidates and reused for validation, held out evaluation and deployment. [1]
+
+1.2 Models and training objective
+
+A-R1 applies a shared linear scoring function to each candidate vector. A-R2 uses 375 inputs, a hidden layer with 32 tanh units and a scalar output. For each decision, a softmax over the current legal candidates converts scores into probabilities. Cross entropy compares these probabilities with a target distribution that assigns equal probability to every candidate receiving the maximum heuristic teacher score. This treatment preserves ties in the teacher's preferences. Both models therefore learn supervised imitation rather than returns from reinforcement learning. [1, 2]
+
+Table 1. Model architecture and training configuration
+
+Setting                     | A-R1                    | A-R2
+Architecture                | Linear candidate scorer | 375 inputs, 32 tanh units, scalar score
+Model parameters            | 375                     | 12,064
+Optimizer and batch size    | Adam, 64 decisions      | Adam, 64 decisions
+Learning rate               | 0.03                    | 0.003
+Seed and epoch limit        | 42; 60 epochs           | 42; 60 epochs
+Early stopping patience     | 10 epochs               | 10 epochs
+L2 values tested            | 0, 0.0001, 0.001        | 0, 0.0001, 0.001
+Selected L2 and epoch       | 0; epoch 14             | 0.0001; epoch 60
+
+Note. Parameter counts exclude stored normalization statistics. Input weights for features without training variation remained zero. Sources: [1, 2].
+
+Validation cross entropy selected the checkpoint and L2 setting; held out metrics were calculated afterward. The training groups, objective, batch size and search grid were shared, while learning rates differed. A-R2 selected epoch 60, the last epoch in the allowed budget, so the run does not demonstrate convergence. The same held out games had already been inspected for A-R1; their reuse supports this planned comparison, not an independent new test. [1, 2]
+
+1.3 Deployed decision scope
+
+The learned scorers handle MAIN decisions that require exactly one selection and offer at least two legal candidates. Each scorer ranks the supplied candidates in their original order. A frozen heuristic handles unsupported phases and other selection contexts. Gameplay results therefore describe the complete learned and heuristic agents. They do not isolate the learned component. Usage counters also include callback checks, so they were not interpreted as an exact gameplay fallback rate. [1, 2]
+
+1.4 Individual battle comparisons
+
+The A-R2 run evaluated six candidate and opponent pairings, each over 40 individual battles on the fixed sample deck. These included both learned agents against random and heuristic opponents, a heuristic versus random control, and A-R2 against A-R1. The runner alternated player seats and recorded failures, invalid responses and engine rejections. Forty games per pairing provide an exploratory sample. The earlier A-R1 evaluation remains a separate sample and was not pooled with these results. [3]
+
+1.5 Common benchmark
+
+On 26 November 2026, we evaluated the unchanged A-R1 and A-R2 submission packages using the same common protocol and recorded runtime fingerprints. Both players used the official sample deck. Each agent faced three simple controls: random legal selection, first legal options and last legal options. Each control received 40 externally controlled matches, giving 120 matches per agent. A match stopped when either side won twice or after three games. Drawn games consumed a slot; at the cap, the side with more wins won the match, and equal wins produced a draw. Each game began a fresh SDK battle without carrying previous match results into the observation. [4]
+
+Match scoring assigned one point to a win, half a point to a draw and zero to a loss. The overall score was the unweighted mean of the three opponent score rates. Only complete runs without invalid responses, engine errors or failed workers qualified for comparison. Python seed schedules, seats and the SDK reverse flag followed the same protocol. Native engine randomness was not verified as controlled, so the runs did not use identical shuffled deals. These Colab matches are separate from the hosted Kaggle evaluation. [4]
+
+1.6 Energy attachment experiment
+
+The energy-target-v1 pilot changed only the legal attachment target of a basic Energy card that the original heuristic would attach to the Active Pokemon. It considered a Bench target after every printed Active attack cost was satisfied and an effect guard allowed the change. A candidate Bench target had to reduce the minimum energy deficit across its attacks. Unknown or unsupported cases retained the original action. Other heuristic choices, the encoder and both trained models were unchanged. [5]
+
+Two batches tested the original heuristic against A-R1, the energy rule against the original heuristic, and the energy rule against A-R1. Each pairing used 40 individual games per batch, giving 80 per pairing and 240 overall. Thirteen rule checks and saved decision logs supported diagnosis. This was an additional handcrafted experiment, not a third trained architecture. [5]
+
+2. RESULTS
+
+2.1 Held out imitation performance
+
+A-R2 reduced held out cross entropy from 0.71579 to 0.67886. Agreement with any maximum scoring teacher action increased from 385 of 390 decisions to 388 of 390. Exact agreement with the single recorded action fell from 375 to 371 decisions. These metrics differ because several actions can share the teacher's maximum score. Selecting another tied action can preserve the teacher's preference without matching the recorded choice. [1, 2]
+
+Table 2. Held out decision metrics on the same 390 decisions
+
+Metric                        | A-R1              | A-R2
+Cross entropy                 | 0.71579           | 0.67886
+Any maximum teacher action    | 385/390 (98.72%)  | 388/390 (99.49%)
+Exact recorded teacher choice | 375/390 (96.15%)  | 371/390 (95.13%)
+
+Note. These are decision metrics, not game win rates. Sources: [1, 2].
+
+Decision agreement measures imitation of handcrafted preferences. It does not establish optimal decisions or improved game outcomes. Decisions within the same game are also dependent. The additional capacity of A-R2 improved one imitation measure while leaving its competitive value unresolved.
+
+2.2 Individual battle performance
+
+Table 3 reports only the six comparisons from the A-R2 run. A-R2 won 17 of 40 games directly against A-R1 and 15 of 40 against the heuristic. In the same run, A-R1 won 25 of 40 against the heuristic. These samples did not support a claim that the MLP improved gameplay. All 240 evaluation games and six separate archive validation games passed without invalid responses or engine rejections. Archive checks establish execution and are excluded from the table's win rates. The MLP gradient and export checks also passed. [3]
+
+Table 3. Individual battle results from the A-R2 run
+
+Candidate | Opponent  | Wins / games | Win rate
+Heuristic | Random    | 37/40        | 92.50%
+A-R1      | Random    | 37/40        | 92.50%
+A-R1      | Heuristic | 25/40        | 62.50%
+A-R2      | Random    | 36/40        | 90.00%
+A-R2      | Heuristic | 15/40        | 37.50%
+A-R2      | A-R1      | 17/40        | 42.50%
+
+Note. No draws or evaluation errors occurred. Six archive checks are separate from these 240 evaluation games. Source: [3].
+
+The original A-R1 run separately recorded 40 wins in 40 games against random and 19 wins in 40 against the heuristic. Their difference from the later A-R1 control illustrates why run identity and evaluation settings must remain attached to every result. These earlier games were not added to the later sample. [1, 3]
+
+2.3 Common evaluation results
+
+A-R1 won 100 of 120 matches and A-R2 won 102 of 120, producing overall match scores of 83.33% and 85.00%. There were no match draws. A-R1 played 271 individual games and A-R2 played 265. All 240 matches and 536 individual games completed with zero invalid responses or engine rejections. Package hashes identify the original tested agents, and both runs used matching protocol and recorded runtime fingerprints. [4]
+
+Table 4. Common benchmark match outcomes on 26 November
+
+Opponent            | A-R1 wins / matches | A-R2 wins / matches
+Random              | 39/40 (97.50%)      | 40/40 (100.00%)
+First legal options | 21/40 (52.50%)      | 22/40 (55.00%)
+Last legal options  | 40/40 (100.00%)     | 40/40 (100.00%)
+All three controls  | 100/120 (83.33%)    | 102/120 (85.00%)
+
+Note. The overall score averages the three opponent score rates. With equal budgets and no draws, it equals the pooled match win rate. Source: [4].
+
+A-R2's lead was two matches, or 1.67 percentage points. Both agents performed strongly against random and last-option controls but were much closer to an even result against the first-option control. The limited opponent set, 40 matches per control and uncontrolled native randomness prevent a reliable overall ranking. The aggregate score also depends on this particular mix of opponents. [4]
+
+Recorded mean callback times were 0.296 ms for A-R1 and 1.676 ms for A-R2. These include per-game deck callbacks and come from separate Colab sessions. They describe the recorded runs rather than a controlled hardware comparison. A-R1 offers a smaller model, while the MLP adds computation without an established competitive gain in the available evidence. [4]
+
+2.4 Energy experiment results
+
+The energy pilot passed all 13 rule checks and 240 games. The modified heuristic won 43 of 80 games against the original heuristic and 42 of 80 against A-R1. The original heuristic control won 40 of 80 against A-R1. No invalid responses or engine rejections were recorded. [5]
+
+Table 5. Energy attachment pilot on individual games
+
+Comparison                  | Wins / games | Win rate | 95% Wilson interval
+Original heuristic vs A-R1   | 40/80        | 50.00%   | 39.30% to 60.70%
+Energy rule vs original      | 43/80        | 53.75%   | 42.90% to 64.25%
+Energy rule vs A-R1          | 42/80        | 52.50%   | 41.70% to 63.08%
+
+Note. Counts combine two 40-game batches per pairing. All intervals are the saved binary game win intervals. Source: [5].
+
+The displayed Wilson intervals assume independent binary game outcomes; they are descriptive uncertainty summaries. Every interval includes 50%. Results against the original heuristic also varied from 17 wins in 40 games in the first batch to 26 in 40 in the second. Against A-R1, the corresponding counts were 22 and 20. The pilot therefore did not meet its criterion for a consistent gain across both batches. [5]
+
+Decision logs showed that the rule examined 542 attachment decisions and changed 12 choices across 10 of the 160 games that used it. Thirty-seven records concerned Tool attachments and were correctly left unchanged. All 199 cases blocked by the energy-effect guard also failed the full attack-cost readiness test, so removing that guard alone would not change those saved actions. [5]
+
+One saved case exposed a weakness in using the minimum Bench attack deficit. The Bench Pokemon already had one attack available, but one additional Energy would enable a stronger attack. Its minimum deficit was already zero, so the rule overlooked that benefit. An offline revision changed one additional choice in the 542 saved states. It was not tested in new games, deployed or claimed as an improvement. [5]
+
+2.5 Relationship to Kaggle results
+
+The Kaggle screenshot supplied on 27 November showed both submissions Complete, with A-R1 at 268.3 and A-R2 at 242.6. An earlier preserved A-R1 screenshot showed 828.8. These are historical skill rating observations, not the common benchmark percentages or fixed final results. Exact screenshot capture times, submission IDs, rating uncertainty and remote archive hashes were unavailable. The common evaluation created no Kaggle submission and does not prove a change in ladder rating. [6]
+
+3. DISCUSSION AND LIMITATIONS
+
+The experiments identify two limits of the approach. Better imitation did not establish stronger gameplay, and a plausible tactical rule affected too few observed decisions to show a consistent benefit. Printed energy costs also omit some strategic effects. The energy rule was not adopted, and both original trained agents were retained.
+
+The results apply to hybrid policies on one sample deck, with a small opponent set and limited game budgets. Native random events were not proven reproducible, held out training games were reused for a planned comparison, and decision metrics and match outcomes measure different properties. No experiment here establishes the best agent across Team A and Team B. Further work should evaluate frozen finalists against stronger common opponents on fresh games before selecting a final agent.
+
+SUPPORTING EXPERIMENT RECORDS
+
+The numbered citations refer to the project records below. Links identify the archived repository version associated with this section.
+
+[1] R. Gogineni, A-R1 demonstration collection, feature contract, training metrics and source, Group 9 Pokemon TCG project, 2026.
+Run 20261122T002608Z_bd91a79d. Includes the original 300-game collection, game splits, training/metrics.json and model.json.
+https://github.com/rishitha-gogineni/GROUP_PROGRAMMING_09_GenAI_Pokemon/tree/eae4e4be5b5954c85315ac01eed3180df95fb993/team_a/experiments/rishitha/ar1_linear/
+
+[2] R. Gogineni, A-R2 training metrics and matched model configuration, Group 9 Pokemon TCG project, 2026.
+Run 20261122T052210Z_0c2ec591. Parent A-R1 run and data groups are unchanged.
+https://github.com/rishitha-gogineni/GROUP_PROGRAMMING_09_GenAI_Pokemon/blob/eae4e4be5b5954c85315ac01eed3180df95fb993/team_a/experiments/rishitha/ar2_mlp/training/metrics.json
+
+[3] R. Gogineni, A-R2 individual battle comparison and export checks, Group 9 Pokemon TCG project, 2026.
+Six 40-game comparisons. Per-game reports, gradient checks and archive checks are retained in the same experiment folder.
+https://github.com/rishitha-gogineni/GROUP_PROGRAMMING_09_GenAI_Pokemon/blob/eae4e4be5b5954c85315ac01eed3180df95fb993/team_a/experiments/rishitha/ar2_mlp/battle_comparison.csv
+
+[4] R. Gogineni, Common evaluation comparison and protocol, Group 9 Pokemon TCG project, 2026.
+Runs 20261126T223241Z_b7f632ac and 20261126T223506Z_daef86ed. Protocol, summary files, per-game outcomes and package fingerprints are retained.
+https://github.com/rishitha-gogineni/GROUP_PROGRAMMING_09_GenAI_Pokemon/tree/eae4e4be5b5954c85315ac01eed3180df95fb993/team_a/experiments/rishitha/common_evaluation/
+
+[5] R. Gogineni, Energy attachment pilot and saved decision diagnostics, Group 9 Pokemon TCG project, 2026.
+Run 20261126T211344Z_3118d91a. Includes evaluation_summary.json, original decision logs, diagnostics.json and the executed notebook link.
+https://github.com/rishitha-gogineni/GROUP_PROGRAMMING_09_GenAI_Pokemon/tree/eae4e4be5b5954c85315ac01eed3180df95fb993/team_a/experiments/rishitha/energy_attachment/
+
+[6] R. Gogineni, Kaggle submission evidence and rating histories, Group 9 Pokemon TCG project, 2026.
+Original screenshots, the screenshot received 27 November 2026 and separate rating histories. Capture times and submission IDs are unavailable.
+https://github.com/rishitha-gogineni/GROUP_PROGRAMMING_09_GenAI_Pokemon/tree/eae4e4be5b5954c85315ac01eed3180df95fb993/team_a/submissions/rishitha/
