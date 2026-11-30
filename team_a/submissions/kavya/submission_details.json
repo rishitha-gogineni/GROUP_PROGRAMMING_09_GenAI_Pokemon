@@ -1,0 +1,38 @@
+{
+  "competition": "The Pokemon Company - PTCG AI Battle Challenge Playground",
+  "member": "Kavya Ayyappan",
+  "team": "A",
+  "evidence_date": "2026-11-30",
+  "screenshot": "kaggle_submission.png",
+  "submissions": [
+    {
+      "model_id": "A-K1",
+      "filename": "A-K1.tar.gz",
+      "submission_date_approx": "2026-11-25",
+      "submission_id": null,
+      "status": "Complete",
+      "observed_kaggle_score": 295.8,
+      "common_evaluation_score": 0.7916666666666666,
+      "common_evaluation_run_id": "20261130T233331Z_89edeb1e",
+      "evaluated_archive_sha256": "17b97247f29c1bb9cd41f9532470bc092d6e9a71a61a0bcd7b43062706125ccb"
+    },
+    {
+      "model_id": "A-K2",
+      "filename": "A-K2.tar.gz",
+      "submission_date_approx": "2026-11-25",
+      "submission_id": null,
+      "status": "Complete",
+      "observed_kaggle_score": 240.4,
+      "common_evaluation_score": 0.8583333333333334,
+      "common_evaluation_run_id": "20261130T235016Z_f05a22ac",
+      "evaluated_archive_sha256": "1e6a42fa5534948744e2afd9b2ed9e4281e0ce4535cd0e8517773a7a7c33235b"
+    }
+  ],
+  "notes": [
+    "Both submissions show Complete status on Kaggle.",
+    "Kaggle scores are observed scores and may change.",
+    "Common evaluation scores are separate from hosted Kaggle scores.",
+    "Archive hashes refer to the original common evaluation artifacts.",
+    "Exact submission timestamps and IDs are not visible in the screenshot."
+  ]
+}
