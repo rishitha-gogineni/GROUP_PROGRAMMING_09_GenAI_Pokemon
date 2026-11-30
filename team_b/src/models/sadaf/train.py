@@ -126,8 +126,8 @@ def main() -> None:
         "evaluation": {"unit": "best_of_three_match", "seat_protocol": "alternating",
                        "deck": "deck_sample.csv both sides", "engine_seeded": False, "results": results},
     }
-    EVIDENCE.mkdir(parents=True, exist_ok=True)
-    out = EVIDENCE / f"{experiment_id}.json"
+    (EVIDENCE / model_id).mkdir(parents=True, exist_ok=True)
+    out = EVIDENCE / model_id / f"{experiment_id}.json"
     out.write_text(json.dumps(evidence, indent=2) + "\n")
     print(f"[saved] {out.relative_to(TEAM_B.parent)}")
 
@@ -148,7 +148,7 @@ def main() -> None:
                 "mean_decision_ms": r["mean_decision_ms"],
                 "fallback_fraction": round(r["fallbacks"] / r["decisions"], 4) if r["decisions"] else 0.0,
                 "status": "measured_local",
-                "notes": f"vs {name}; evidence experiments/sadaf/{out.name}",
+                "notes": f"vs {name}; evidence experiments/sadaf/{model_id}/{out.name}",
             })
         print("[recorded] rows appended to team_b/experiments/results.csv")
 

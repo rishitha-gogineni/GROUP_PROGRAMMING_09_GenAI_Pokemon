@@ -3,7 +3,7 @@
 Run from the repository root:
     python3 -m team_b.src.models.sadaf.plot_results
 
-Reads the newest evidence file per model in team_b/experiments/sadaf/ and writes
+Reads the newest evidence file in each team_b/experiments/sadaf/<MODEL_ID>/ folder and writes
     team_b/experiments/sadaf/figures/sadaf_model_comparison.png
     team_b/experiments/sadaf/figures/sadaf_model_comparison.csv
 Win rates are BO3 match win rates with Wilson 95% intervals (handbook 9.1).
@@ -28,7 +28,7 @@ COLORS = {"baseline": "#2a6f97", "random": "#a9c5d9"}
 
 def latest_runs() -> dict[str, dict]:
     runs = {}
-    for f in sorted(EVIDENCE.glob("B-*.json")):          # names sort by timestamp
+    for f in sorted(EVIDENCE.glob("B-SA*/B-2*.json")):          # names sort by timestamp
         data = json.loads(f.read_text())
         runs[data["model_id"]] = data | {"file": f.name}
     return runs
