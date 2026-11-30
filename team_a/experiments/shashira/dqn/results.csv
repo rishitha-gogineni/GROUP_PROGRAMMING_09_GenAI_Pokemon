@@ -1,0 +1,13 @@
+run,architecture,seed,iterations,learning_rate,target_sync_updates,guided_exploration,self_play_fraction,buffer,validation_games,best_validation_win_rate,best_iteration,test_games,best_checkpoint_test_wins,final_checkpoint_test_wins,wall_seconds
+r2a_dqn,dqn,42,500,0.0002,500,0.8,0.0,30000,100,0.62,390,200,123,117,201
+r2a_dueling,dueling,42,500,0.0002,500,0.8,0.0,30000,100,0.62,240,200,122,102,192
+r2c_dqn,dqn,42,500,0.0002,500,0.5,0.0,30000,100,0.6,450,200,99,119,204
+r2c_dueling,dueling,42,500,0.0002,500,0.5,0.0,30000,100,0.59,470,200,121,109,205
+run1_dqn,dqn,42,200,0.0005,250,0.5,0.3,12000,100,0.26,90,200,49,41,194
+run1_dueling,dueling,42,200,0.0005,250,0.5,0.3,12000,100,0.32,40,200,52,31,167
+seed1_dqn,dqn,1,500,0.0002,500,0.8,0.0,30000,100,0.63,460,500,270,276,214
+seed1_dueling,dueling,1,500,0.0002,500,0.8,0.0,30000,100,0.62,490,500,287,253,196
+seed2_dqn,dqn,2,500,0.0002,500,0.8,0.0,30000,100,0.62,350,500,270,271,200
+seed2_dueling,dueling,2,500,0.0002,500,0.8,0.0,30000,100,0.64,490,500,255,257,212
+seed3_dqn,dqn,3,500,0.0002,500,0.8,0.0,30000,100,0.7,310,500,275,260,203
+seed3_dueling,dueling,3,500,0.0002,500,0.8,0.0,30000,100,0.63,500,500,268,263,210
