@@ -46,4 +46,4 @@ Standalone packages (same layout as A-S1/A-S2): `A-S1-DQN_Candidate_Q_Network.ta
 
 * Opponent: only the Team A heuristic (plus its own exploration), so the policies are tuned to beat that opponent. Strength against other agents is untested.
 * The reward and exploration are small design choices made in two rounds of tuning on validation games.
-* Not a Kaggle rating: these two packages have not been submitted.
+* Kaggle ratings for both packages are recorded in the [submission register](../../../submissions/register.csv); On 2026-11-30 A-S2-DQN read 293.4 (frozen) and the resubmitted A-S1-DQN 260.2 (about three hours old). The first A-S1-DQN copy's 448.1 was a frozen early value (Kaggle disabled it under its active-submission limit), not a settled rating. Ratings at this stage move by tens of points, so no conclusion about DQN strength is drawn from Kaggle here; the local results (about 54 percent against the heuristic for both) are the evidence.
