@@ -1,0 +1,37 @@
+{
+  "model_id": "A-S1-DQN",
+  "arch": "dqn",
+  "config": {
+    "arch": "dqn",
+    "model_id": null,
+    "seed": 1,
+    "iterations": 500,
+    "games_per_iteration": 16,
+    "updates_per_iteration": 40,
+    "buffer": 30000,
+    "eps_start": 0.6,
+    "eps_end": 0.05,
+    "guided": 0.8,
+    "p_self": 0.0,
+    "lr": 0.0002,
+    "target_sync": 500,
+    "eval_every": 10,
+    "val_games": 100,
+    "test_games": 500
+  },
+  "best_val_win_rate": 0.63,
+  "best_iteration": 460,
+  "best_validation_checkpoint": {
+    "test_wins_vs_heuristic": 270,
+    "draws": 0,
+    "games": 500,
+    "win_rate": 0.54
+  },
+  "final_checkpoint": {
+    "test_wins_vs_heuristic": 276,
+    "draws": 0,
+    "games": 500,
+    "win_rate": 0.552
+  },
+  "wall_seconds": 214
+}
