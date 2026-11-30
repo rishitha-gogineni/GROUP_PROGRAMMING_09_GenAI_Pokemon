@@ -16,7 +16,11 @@ DATA 266, Fall 2026. Eight members use one shared repository with two Kaggle tea
 
 [Course requirements](docs/requirements.md), [execution plan](docs/execution_plan.md), [contributions](docs/contributions.csv), [report outline](docs/report/) and [slide requirements](docs/slides/).
 
-Team A includes completed A-R1/A-R2 common evaluations and the energy attachment pilot. Its latest supplied Kaggle screenshots are historical observations; use the linked evidence histories rather than treating an old displayed rating as live. Other members' progress is documented in their own folders.
+Team A includes completed A-R1/A-R2 common evaluations and the energy attachment pilot. Its latest supplied Kaggle screenshots are historical observations; use the linked evidence histories rather than treating an old displayed rating as live.
+
+Team B includes the `heuristic-v1` baseline (B-BASE), Sadaf's tree-based imitation models B-SA1/B-SA2 with completed common evaluations, and Revanth's replay-imitation policies B-SR1/B-SR2. Four Team B uploads have passed Kaggle validation (B-BASE, B-SR2, B-SR1 and B-SA1); IDs, archive hashes and dated ratings are in the [Team B submission register](team_b/submissions/register.csv). Member-owned work follows `notebooks/<member>/`, `experiments/<member>/<MODEL_ID>/`, `submissions/<member>/<MODEL_ID>/` and `src/models/<member>/`.
+
+Other members' progress is documented in their own folders.
 
 ## Reproduce and contribute
 
