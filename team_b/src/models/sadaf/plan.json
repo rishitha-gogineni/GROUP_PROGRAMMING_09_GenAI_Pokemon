@@ -12,7 +12,7 @@
       "trained": true,
       "submission_id": null,
       "experiment_id": "B-20261122-132818-B-SA1",
-      "evidence": "team_b/experiments/sadaf/B-20261122-132818-B-SA1.json",
+      "evidence": "team_b/experiments/sadaf/B-SA1/B-20261122-132818-B-SA1.json",
       "kaggle_package": "team_b/outputs/B-SA1.tar.gz (built + smoke-tested, not yet uploaded)"
     },
     {
@@ -24,7 +24,7 @@
       "trained": true,
       "submission_id": null,
       "experiment_id": "B-20261122-132923-B-SA2",
-      "evidence": "team_b/experiments/sadaf/B-20261122-132923-B-SA2.json",
+      "evidence": "team_b/experiments/sadaf/B-SA2/B-20261122-132923-B-SA2.json",
       "kaggle_package": "team_b/outputs/B-SA2.tar.gz (built + smoke-tested, not yet uploaded)"
     }
   ],

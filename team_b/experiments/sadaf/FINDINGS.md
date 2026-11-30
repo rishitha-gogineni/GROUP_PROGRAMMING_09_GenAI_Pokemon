@@ -37,7 +37,7 @@ engine shuffles not seedable (results vary slightly between runs). Win rate excl
 | Test MSE / top-1 agreement with teacher | 14.94 / 93.2% | 12.32 / 92.3% |
 | Size | depth 8, 102 leaves | 100 trees, depth 8 |
 
-Evidence: `B-20261122-132818-B-SA1.json`, `B-20261122-132923-B-SA2.json`, chart and table in `figures/`.
+Evidence: `B-SA1/B-20261122-132818-B-SA1.json`, `B-SA2/B-20261122-132923-B-SA2.json` (plus each model's common-evaluation CSV/JSON in the same folder), chart and table in `figures/`.
 
 ## 3. Failed / ineffective approaches and why
 

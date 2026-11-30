@@ -55,6 +55,20 @@ Kaggle ladder.
 | `package.py` | Builds `team_b/outputs/B-SA1.tar.gz` / `B-SA2.tar.gz` via Chelsi's packager |
 | `plot_results.py` | Comparison chart and table in `team_b/experiments/sadaf/figures/` |
 | `plan.json` | Model status, experiment IDs and evidence paths |
+| `weights/B-SA1.json`, `weights/B-SA2.json` | Exported trees exactly as packaged for Kaggle (`sadaf_model.json` in each archive) |
+
+The scikit-learn `.joblib` checkpoints are written to `team_b/artifacts/sadaf/` (git-ignored); the
+JSON weights above are the sklearn-free copies the Kaggle agent loads.
+
+### Folder layout (team convention)
+
+```text
+team_b/notebooks/sadaf/                    how training/evaluation were run
+team_b/experiments/sadaf/<MODEL_ID>/       training metrics + run settings JSON, common evaluation CSV/JSON
+team_b/experiments/sadaf/FINDINGS.md       comparison of both models; figures/ holds the chart
+team_b/submissions/sadaf/<MODEL_ID>/       Kaggle screenshot and submission record
+team_b/src/models/sadaf/                   source code, weights/, configuration (plan.json), this README
+```
 
 Shared evaluation helpers live in `team_b/src/evaluation.py` (`write_experiment`,
 `summarize_matches`, `outcomes_from_series`).
@@ -76,12 +90,15 @@ The engine's shuffles are not seedable, so reruns differ by a few matches.
 
 ## Evidence
 
-- Experiment records: `team_b/experiments/sadaf/B-20261122-132818-B-SA1.json`,
-  `B-20261122-132923-B-SA2.json`; rows in `team_b/experiments/results.csv`.
+- Experiment records: `team_b/experiments/sadaf/B-SA1/B-20261122-132818-B-SA1.json`,
+  `team_b/experiments/sadaf/B-SA2/B-20261122-132923-B-SA2.json`; rows in
+  `team_b/experiments/results.csv`.
+- Common evaluation summaries: `<MODEL_ID>_comparison_summary.csv/.json` in the same per-model
+  folders (detailed private logs kept outside the repository).
 - Chart and table: `team_b/experiments/sadaf/figures/`.
-- Common evaluation summaries: `team_b/experiments/sadaf/common_eval/` (CSV and JSON per model;
-  detailed private logs kept outside the repository).
-- Pull requests: #3 (evaluation), #4 (B-SA1), #5 (B-SA2), #6 (records and findings).
+- Kaggle: `team_b/submissions/sadaf/B-SA1/` (submission 59140783, screenshot and record).
+- Pull requests: #3 (evaluation), #4 (B-SA1), #5 (B-SA2), #6 (records and findings),
+  #10 (common evaluation), #19 (B-SA1 Kaggle), #20 (registry).
 
 ## Remaining
 
