@@ -2,9 +2,10 @@
 
 **Primary responsibility:** Team B evaluation, experiment tracking and submission evidence.
 
-**Status (25 Nov 2026):** both models trained, evaluated locally and passed the Group 9 common
-evaluation; Kaggle packages built and smoke-tested; official uploads pending the team's decision
-on active slots (as of 26 Nov, Team B's two active slots hold B-SR1 and B-SR2).
+**Status (29 Nov 2026):** both models trained, evaluated locally and passed the Group 9 common
+evaluation. **B-SA1 is on Kaggle:** submission 59140783, uploaded 29 Nov 2026, validation
+Complete, first observed score 600.0 (the initial rating, not a settled score). B-SA2 is packaged;
+the team is confirming whether it needs a separate upload.
 
 | ID | Architecture | vs heuristic-v1 (100 BO3) | vs random (100 BO3) | ms / decision |
 | --- | --- | --- | --- | --- |
@@ -84,6 +85,6 @@ The engine's shuffles are not seedable, so reruns differ by a few matches.
 
 ## Remaining
 
-- Upload B-SA1 and B-SA2 to Kaggle if the team frees active slots; record IDs and ratings in
-  `team_b/submissions/register.csv`.
-- Report section (evaluation and results), slides and peer review.
+- Record B-SA1's settled Kaggle score once the rating has moved from 600.0.
+- Upload B-SA2 if the team confirms it needs its own submission.
+- Peer review form (report and slides handled by teammates).
