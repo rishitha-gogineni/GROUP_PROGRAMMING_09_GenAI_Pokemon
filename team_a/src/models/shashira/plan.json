@@ -1,7 +1,7 @@
 {
   "member": "Shashira Guntuka",
   "team": "A",
-  "status": "trained_td_dqn_trained_kaggle_a_s1_submitted_td_models_pending_common_evaluation",
+  "status": "all_four_models_submitted_to_kaggle_ratings_settling_td_models_common_evaluation_pending",
   "models": [
     {
       "id": "A-S1",

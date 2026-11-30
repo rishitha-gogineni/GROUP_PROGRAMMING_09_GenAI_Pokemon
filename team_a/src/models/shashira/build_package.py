@@ -32,10 +32,12 @@ MODELS = {
              "archive": "A-S2_Dueling_Value_Network.tar.gz"},
     "A-S1-DQN": {"entrypoint": "as1dqn/main.py", "model": "a_s1_dqn.json",
                  "loaders": ["team_a/src/models/shashira/model_1.py",
+                             "team_a/src/models/shashira/model_2.py",
                              "team_a/src/models/shashira/model_dqn.py"],
                  "archive": "A-S1-DQN_Candidate_Q_Network.tar.gz"},
     "A-S2-DQN": {"entrypoint": "as2dqn/main.py", "model": "a_s2_dqn.json",
-                 "loaders": ["team_a/src/models/shashira/model_2.py",
+                 "loaders": ["team_a/src/models/shashira/model_1.py",
+                             "team_a/src/models/shashira/model_2.py",
                              "team_a/src/models/shashira/model_dqn.py"],
                  "archive": "A-S2-DQN_Dueling_Q_Network.tar.gz"},
 }

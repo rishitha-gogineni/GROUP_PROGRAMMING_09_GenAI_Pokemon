@@ -61,7 +61,7 @@ The models differ by one match out of 120, and the first-option results (19 and 
 
 Same network shapes as A-S1 and A-S2, trained by [dqn.py](dqn.py) with a replay buffer, a hard-updated target network, TD(0) targets that maximise over the next legal options only, and game-outcome rewards (win +1, loss -1, with prize-lead shaping). Games are played in the official engine against the Team A heuristic, with heuristic-guided epsilon-greedy exploration. Artifacts: [a_s1_dqn.json](a_s1_dqn.json), [a_s2_dqn.json](a_s2_dqn.json), loaded by [model_dqn.py](model_dqn.py).
 
-Against the Team A heuristic over 1,500 games per architecture (three seeds, 500 games each): DQN 54.3% (51.8% to 56.8%) and Dueling DQN 54.0% (51.5% to 56.5%). The first tuning round failed (about 25%) and is kept. Full method, tables and limits: [experiments/shashira/dqn](../../../experiments/shashira/dqn/). The Colab common evaluation and Kaggle submission have not been run for these two models.
+Against the Team A heuristic over 1,500 games per architecture (three seeds, 500 games each): DQN 54.3% (51.8% to 56.8%) and Dueling DQN 54.0% (51.5% to 56.5%). The first tuning round failed (about 25%) and is kept. Full method, tables and limits: [experiments/shashira/dqn](../../../experiments/shashira/dqn/). Both were submitted to Kaggle on 2026-11-29 and passed validation (readings 250 to 293 on 2026-11-30, still moving; the first A-S1-DQN copy's 448.1 was a frozen early value because Kaggle disabled it, so A-S1-DQN was resubmitted; see the submission register); the Colab common evaluation has not been run for them.
 
 ## Reproduce
 
