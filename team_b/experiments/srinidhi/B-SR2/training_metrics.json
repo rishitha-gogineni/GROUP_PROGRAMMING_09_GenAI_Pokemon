@@ -1,0 +1,91 @@
+{
+  "checkpoint": "mlp.npz",
+  "checkpoint_sha256": "fc41db38a1eee6d490c3918d5c698b9b500d10f87f79abb0c9c47c59a1180fe1",
+  "parameters": 15552,
+  "best_epoch": 10,
+  "validation_history": [
+    {
+      "epoch": 1,
+      "decisions": 971,
+      "accuracy": 0.4181256436663234,
+      "log_loss": 1.5675241704090248
+    },
+    {
+      "epoch": 2,
+      "decisions": 971,
+      "accuracy": 0.45623069001029865,
+      "log_loss": 1.5304832281707859
+    },
+    {
+      "epoch": 3,
+      "decisions": 971,
+      "accuracy": 0.4737384140061792,
+      "log_loss": 1.4961683507068764
+    },
+    {
+      "epoch": 4,
+      "decisions": 971,
+      "accuracy": 0.48712667353244077,
+      "log_loss": 1.4838842967511696
+    },
+    {
+      "epoch": 5,
+      "decisions": 971,
+      "accuracy": 0.48712667353244077,
+      "log_loss": 1.4652304310508908
+    },
+    {
+      "epoch": 6,
+      "decisions": 971,
+      "accuracy": 0.4922760041194645,
+      "log_loss": 1.4592094185669071
+    },
+    {
+      "epoch": 7,
+      "decisions": 971,
+      "accuracy": 0.4922760041194645,
+      "log_loss": 1.443706241375877
+    },
+    {
+      "epoch": 8,
+      "decisions": 971,
+      "accuracy": 0.5005149330587023,
+      "log_loss": 1.4437456435450073
+    },
+    {
+      "epoch": 9,
+      "decisions": 971,
+      "accuracy": 0.5046343975283213,
+      "log_loss": 1.4287106507101952
+    },
+    {
+      "epoch": 10,
+      "decisions": 971,
+      "accuracy": 0.5118434603501545,
+      "log_loss": 1.4242904557012996
+    },
+    {
+      "epoch": 11,
+      "decisions": 971,
+      "accuracy": 0.49948506694129763,
+      "log_loss": 1.442448996122539
+    },
+    {
+      "epoch": 12,
+      "decisions": 971,
+      "accuracy": 0.49536560247167866,
+      "log_loss": 1.4492629706307125
+    }
+  ],
+  "test": {
+    "decisions": 1080,
+    "accuracy": 0.48518518518518516,
+    "log_loss": 1.503769228193495
+  },
+  "exported_test": {
+    "decisions": 1080,
+    "correct": 518,
+    "accuracy": 0.47962962962962963,
+    "log_loss": 1.5037692213504432
+  }
+}
