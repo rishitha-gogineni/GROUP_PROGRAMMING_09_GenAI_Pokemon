@@ -12,10 +12,11 @@ import unittest
 import numpy as np
 
 from ... import features
-from . import train
+from . import dqn, train
 from .agents import choose_action
 from .model_1 import Model as ModelOne
 from .model_2 import Model as ModelTwo
+from .model_dqn import DQNModel, DuelingDQNModel
 
 FOLDER = Path(__file__).resolve().parent
 SOURCE = FOLDER.parents[2] / "experiments" / "rishitha" / "ar1_linear"
@@ -152,6 +153,75 @@ class AgentTests(unittest.TestCase):
         action = choose_action(one, observation)
         self.assertLessEqual(len(action), 2)
         self.assertEqual(len(set(action)), len(action))
+
+
+class TemporalDifferenceTests(unittest.TestCase):
+    @staticmethod
+    def toy_batch(rng):
+        sizes = np.array([3, 5, 2])
+        starts = np.r_[0, np.cumsum(sizes)[:-1]]
+        data = {"x": rng.normal(size=(10, 12)), "states": rng.normal(size=(3, 21)),
+                "sizes": sizes, "starts": starts}
+        return data, starts + np.array([1, 4, 0])
+
+    def test_td_gradients_match_finite_differences(self):
+        rng = np.random.default_rng(0)
+        data, rows = self.toy_batch(rng)
+        for net in (dqn.DQNNet(rng, 12), dqn.DuelingDQNNet(rng, 12, 21)):
+            targets = net.predict(data)[rows] + 0.3 * rng.normal(size=3)
+            _, grads = net.td_loss_and_grads(data, rows, targets)
+            lookup = {(n, p, k): g[k] for n, gl in grads.items() for p, g in enumerate(gl) for k in ("W", "b")}
+            for key, array in train.flatten(net.params()):
+                for index in list(np.ndindex(array.shape))[:8]:
+                    old = array[index]
+                    array[index] = old + 1e-6
+                    plus = net.td_loss_and_grads(data, rows, targets)[0]
+                    array[index] = old - 1e-6
+                    minus = net.td_loss_and_grads(data, rows, targets)[0]
+                    array[index] = old
+                    self.assertAlmostEqual((plus - minus) / 2e-6, lookup[key][index], places=6)
+
+    def test_only_the_taken_option_receives_a_td_error(self):
+        rng = np.random.default_rng(1)
+        data, rows = self.toy_batch(rng)
+        net = dqn.DQNNet(rng, 12)
+        targets = net.predict(data)[rows] + 5.0
+        zeroed = copy.deepcopy(data)
+        zeroed["x"][[i for i in range(10) if i not in rows]] = 0.0  # untaken options must not matter
+        a = net.td_loss_and_grads(data, rows, targets)[0]
+        b = net.td_loss_and_grads(zeroed, rows, targets)[0]
+        self.assertAlmostEqual(a, b, places=12)
+
+    def test_next_state_max_ignores_other_decisions(self):
+        # reduceat over the next-state groups takes each decision's own legal maximum.
+        values = np.array([1.0, 5.0, 2.0, -1.0, -3.0])
+        starts = np.array([0, 3])
+        self.assertEqual(list(np.maximum.reduceat(values, starts)), [5.0, -1.0])
+
+    def test_transitions_chain_decisions_and_end_with_the_outcome(self):
+        steps = [{"x": np.zeros((2, 1)), "s": np.zeros(1), "a": 0, "phi": 0.0},
+                 {"x": np.ones((3, 1)), "s": np.zeros(1), "a": 1, "phi": 0.25}]
+        out = dqn.transitions_from(steps, 1.0)
+        self.assertFalse(out[0]["done"])
+        self.assertIs(out[0]["nx"], steps[1]["x"])
+        self.assertTrue(out[1]["done"])
+        self.assertAlmostEqual(out[1]["r"], 1.0 - 0.25)
+        self.assertAlmostEqual(out[0]["r"], dqn.GAMMA * 0.25)
+
+    def test_saved_td_artifacts_load_and_play_valid_moves(self):
+        one = DQNModel(FOLDER / "a_s1_dqn.json")
+        two = DuelingDQNModel(FOLDER / "a_s2_dqn.json")
+        for row in sample_rows(20):
+            observation = row["observation"]
+            count = len(observation["select"]["option"])
+            for model in (one, two):
+                action = choose_action(model, observation)
+                self.assertEqual(len(action), 1)
+                self.assertTrue(0 <= action[0] < count)
+        for name, model_id in (("a_s1_dqn.json", "A-S1-DQN"), ("a_s2_dqn.json", "A-S2-DQN")):
+            parameters = artifact(name)
+            self.assertEqual(parameters["model_id"], model_id)
+            self.assertIn("DQN: replay buffer, target network", parameters["training"]["method"])
 
 
 if __name__ == "__main__":

@@ -25,12 +25,21 @@ COMMON_FILES = (
 )
 MODELS = {
     "A-S1": {"entrypoint": "as1/main.py", "model": "a_s1.json",
-             "loader": "team_a/src/models/shashira/model_1.py",
+             "loaders": ["team_a/src/models/shashira/model_1.py"],
              "archive": "A-S1_Candidate_Value_Network.tar.gz"},
     "A-S2": {"entrypoint": "as2/main.py", "model": "a_s2.json",
-             "loader": "team_a/src/models/shashira/model_2.py",
+             "loaders": ["team_a/src/models/shashira/model_2.py"],
              "archive": "A-S2_Dueling_Value_Network.tar.gz"},
+    "A-S1-DQN": {"entrypoint": "as1dqn/main.py", "model": "a_s1_dqn.json",
+                 "loaders": ["team_a/src/models/shashira/model_1.py",
+                             "team_a/src/models/shashira/model_dqn.py"],
+                 "archive": "A-S1-DQN_Candidate_Q_Network.tar.gz"},
+    "A-S2-DQN": {"entrypoint": "as2dqn/main.py", "model": "a_s2_dqn.json",
+                 "loaders": ["team_a/src/models/shashira/model_2.py",
+                             "team_a/src/models/shashira/model_dqn.py"],
+                 "archive": "A-S2-DQN_Dueling_Q_Network.tar.gz"},
 }
+DEFAULT_MODELS = ("A-S1", "A-S2")
 
 
 def read_deck(path):
@@ -52,8 +61,8 @@ def build_submission(model_id, deck_file, output_dir):
         staging = Path(temporary)
         files = {"main.py": MODEL_DIR / spec["entrypoint"],
                  "model.json": MODEL_DIR / spec["model"],
-                 "deck.csv": deck_file,
-                 spec["loader"]: ROOT / spec["loader"]}
+                 "deck.csv": deck_file}
+        files.update({name: ROOT / name for name in spec["loaders"]})
         files.update({name: ROOT / name for name in COMMON_FILES})
         for name, source in files.items():
             if not source.is_file():
@@ -71,8 +80,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Build standalone A-S1 and A-S2 agent archives")
     parser.add_argument("--deck-file", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--models", nargs="+", choices=sorted(MODELS), default=list(DEFAULT_MODELS))
     args = parser.parse_args(argv)
-    for model_id in MODELS:
+    for model_id in args.models:
         print(build_submission(model_id, args.deck_file, args.output_dir))
 
 

@@ -1,7 +1,7 @@
 {
   "member": "Shashira Guntuka",
   "team": "A",
-  "status": "trained_common_evaluation_complete_kaggle_pending",
+  "status": "trained_td_dqn_trained_kaggle_a_s1_submitted_td_models_pending_common_evaluation",
   "models": [
     {
       "id": "A-S1",
@@ -24,9 +24,29 @@
       "submission_id": null,
       "artifact": "a_s2.json",
       "common_evaluation": "complete"
+    },
+    {
+      "id": "A-S1-DQN",
+      "architecture": "DQN: ordinary candidate Q network (same shape as A-S1)",
+      "module": "model_dqn.py",
+      "objective": "Temporal-difference learning from game outcomes: replay buffer, target network, max over the next legal set. See team_a/experiments/shashira/dqn/.",
+      "trained": true,
+      "submission_id": null,
+      "artifact": "a_s1_dqn.json",
+      "common_evaluation": "not run"
+    },
+    {
+      "id": "A-S2-DQN",
+      "architecture": "Dueling DQN: V(s) plus legal-candidate advantage (same shape as A-S2)",
+      "module": "model_dqn.py",
+      "objective": "Temporal-difference learning from game outcomes: replay buffer, target network, max over the next legal set. See team_a/experiments/shashira/dqn/.",
+      "trained": true,
+      "submission_id": null,
+      "artifact": "a_s2_dqn.json",
+      "common_evaluation": "not run"
     }
   ],
   "input_schema_version": "ar1-visible-v1",
   "data_contract": "team_a/configs/feature_schema.json",
-  "td_dqn_stage": "not run"
+  "td_dqn_stage": "run offline in the simulator; results in team_a/experiments/shashira/dqn/"
 }
