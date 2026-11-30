@@ -1,0 +1,102 @@
+<meta charset="utf-8">
+<div style="font-family:'Times New Roman';font-size:12pt;color:#000">
+<p>We compared a single decision tree regressor, B-SA1, with a random forest regressor, B-SA2, using the same procedure, features and target. Both learned to score legal actions by imitating Team B's heuristic-v1 baseline. Both agents played without invalid moves and beat random opponents easily, but neither was shown to be stronger than the heuristic it imitated. The forest added little over the single tree while being about 19 times slower per decision.</p>
+
+<h3>Methodology</h3>
+
+<h4>Demonstration data and processing</h4>
+<p>Each training run collected decisions from 300 fresh games between heuristic-v1 and a random opponent on the official sample deck. Every decision of both players was recorded, with one row per legal option. The B-SA1 run produced 45,221 option rows and the B-SA2 run produced 42,770. The engine's shuffles are not seedable, so the two runs used separately collected data under the same procedure. Complete games were assigned to training, validation and test groups in a 70/15/15 ratio before fitting, so decisions from one game never appear in two groups. [S1, S2]</p>
+<p>The sadaf-v1 encoder represents each legal option with 127 features. Sixty-eight describe the state: 43 for the one-hot selection context, seven general game values such as turn and remaining prizes, and nine per side for the board. Fifty-nine describe the option: 17 for the one-hot option type, 32 card attributes from the shared card table and 10 extras such as attached energy and energy still needed. Only information visible to the acting player is used. [S3]</p>
+
+<h4>Models and training objective</h4>
+<p>The target is the score heuristic-v1 assigns to each legal option, fitted with mean squared error. These scores are teacher preferences rather than game outcomes or action values, so both models perform supervised imitation. The decision tree provides a small, fast and interpretable scorer. The random forest tests whether averaging many trees improves the scores and, in turn, gameplay. Training used scikit-learn on CPU. [S1, S2]</p>
+
+<p><b>Table S1.</b> Model architecture and training configuration</p>
+<table style="border-collapse:collapse;background:#fff;font-family:'Times New Roman';font-size:11pt">
+<tr><th style="border:1px solid #000;padding:3px 8px;text-align:left">Setting</th><th style="border:1px solid #000;padding:3px 8px;text-align:left">B-SA1</th><th style="border:1px solid #000;padding:3px 8px;text-align:left">B-SA2</th></tr>
+<tr><td style="border:1px solid #000;padding:3px 8px">Model</td><td style="border:1px solid #000;padding:3px 8px">Decision tree regressor</td><td style="border:1px solid #000;padding:3px 8px">Random forest regressor</td></tr>
+<tr><td style="border:1px solid #000;padding:3px 8px">Size</td><td style="border:1px solid #000;padding:3px 8px">Depth 8, 102 leaves</td><td style="border:1px solid #000;padding:3px 8px">100 trees, maximum depth 8</td></tr>
+<tr><td style="border:1px solid #000;padding:3px 8px">Minimum samples per leaf</td><td style="border:1px solid #000;padding:3px 8px">5</td><td style="border:1px solid #000;padding:3px 8px">5</td></tr>
+<tr><td style="border:1px solid #000;padding:3px 8px">Training seed</td><td style="border:1px solid #000;padding:3px 8px">0</td><td style="border:1px solid #000;padding:3px 8px">0</td></tr>
+<tr><td style="border:1px solid #000;padding:3px 8px">Fit time (CPU)</td><td style="border:1px solid #000;padding:3px 8px">0.13 s</td><td style="border:1px solid #000;padding:3px 8px">3.98 s</td></tr>
+</table>
+<p style="font-size:10pt"><i>Note.</i> Both models used the same features, target and split procedure. Sources: [S1, S2].</p>
+
+<h4>Deployed decision scope</h4>
+<p>At play time the model scores every legal option and the agent selects the highest scoring ones; the number to select follows heuristic-v1's rule for the current prompt. A safety wrapper replaces any illegal output with a legal one; it was never triggered in evaluation. For Kaggle, the fitted trees were exported to JSON and scored in plain Python, so the submission needs no scikit-learn. A unit test confirms that the exported model gives exactly the same scores as the original. If the model file cannot be loaded, the agent falls back to heuristic-v1. [S4]</p>
+
+<h4>Local match comparisons</h4>
+<p>Each model played 100 best-of-three matches against heuristic-v1 and 100 against a random opponent, with alternating seats and the sample deck on both sides. Win rates use Wilson 95% intervals; aborted series would have been excluded, but none occurred. Offline, we measured test mean squared error and top-1 agreement, the share of test decisions where the model's best option matches the teacher's best option. [S1, S2]</p>
+
+<h4>Common benchmark</h4>
+<p>On 24 November 2026, both submission archives were evaluated unchanged with the Group 9 common notebook in a fresh Colab CPU session per model. Each agent faced the random, first-option and last-option controls in 40 best-of-three matches each, under the same protocol fingerprint used by the other agents. [S5]</p>
+
+<h3>Evaluation and Results</h3>
+
+<h4>Held out imitation performance</h4>
+<p>The forest had the lower test error but slightly lower agreement with the teacher's best option. [S1, S2]</p>
+<p><b>Table S2.</b> Held out imitation metrics</p>
+<table style="border-collapse:collapse;background:#fff;font-family:'Times New Roman';font-size:11pt">
+<tr><th style="border:1px solid #000;padding:3px 8px;text-align:left">Metric</th><th style="border:1px solid #000;padding:3px 8px;text-align:left">B-SA1</th><th style="border:1px solid #000;padding:3px 8px;text-align:left">B-SA2</th></tr>
+<tr><td style="border:1px solid #000;padding:3px 8px">Validation MSE</td><td style="border:1px solid #000;padding:3px 8px">11.38</td><td style="border:1px solid #000;padding:3px 8px">14.35</td></tr>
+<tr><td style="border:1px solid #000;padding:3px 8px">Test MSE</td><td style="border:1px solid #000;padding:3px 8px">14.94</td><td style="border:1px solid #000;padding:3px 8px">12.32</td></tr>
+<tr><td style="border:1px solid #000;padding:3px 8px">Test top-1 agreement</td><td style="border:1px solid #000;padding:3px 8px">93.2%</td><td style="border:1px solid #000;padding:3px 8px">92.3%</td></tr>
+</table>
+<p style="font-size:10pt"><i>Note.</i> These are decision metrics, not game win rates. Sources: [S1, S2].</p>
+
+<h4>Local match performance</h4>
+<p>B-SA1 won 56 of 100 matches against heuristic-v1 and B-SA2 won 45. Both intervals include 50%, so neither model is significantly better or worse than the baseline. Both beat the random opponent in at least 98 of 100 matches, with no invalid moves. [S1, S2]</p>
+<p><b>Table S3.</b> Best-of-three matches on the local engine (100 per opponent)</p>
+<table style="border-collapse:collapse;background:#fff;font-family:'Times New Roman';font-size:11pt">
+<tr><th style="border:1px solid #000;padding:3px 8px;text-align:left">Opponent</th><th style="border:1px solid #000;padding:3px 8px;text-align:left">B-SA1</th><th style="border:1px solid #000;padding:3px 8px;text-align:left">B-SA2</th></tr>
+<tr><td style="border:1px solid #000;padding:3px 8px">heuristic-v1</td><td style="border:1px solid #000;padding:3px 8px">56/100 (56.0%; 46.2% to 65.3%)</td><td style="border:1px solid #000;padding:3px 8px">45/100 (45.0%; 35.6% to 54.8%)</td></tr>
+<tr><td style="border:1px solid #000;padding:3px 8px">Random</td><td style="border:1px solid #000;padding:3px 8px">98/100 (98.0%; 93.0% to 99.5%)</td><td style="border:1px solid #000;padding:3px 8px">99/100 (99.0%; 94.6% to 99.8%)</td></tr>
+<tr><td style="border:1px solid #000;padding:3px 8px">Mean decision time</td><td style="border:1px solid #000;padding:3px 8px">0.06 ms</td><td style="border:1px solid #000;padding:3px 8px">1.06 ms</td></tr>
+<tr><td style="border:1px solid #000;padding:3px 8px">Invalid moves</td><td style="border:1px solid #000;padding:3px 8px">0</td><td style="border:1px solid #000;padding:3px 8px">0</td></tr>
+</table>
+<p style="font-size:10pt"><i>Note.</i> Ranges are 95% Wilson intervals. No draws or aborted series occurred. Sources: [S1, S2].</p>
+
+<h4>Common evaluation results</h4>
+<p>B-SA1 won 101 of 120 matches and B-SA2 won 103, giving mean match scores of 0.842 and 0.858. Both runs were complete and valid, with no invalid responses or engine errors. The two models differ by two matches out of 120 and all intervals overlap, so they are effectively tied; the first-option control was the hardest for both. [S5]</p>
+<p><b>Table S4.</b> Common benchmark match outcomes on 24 November</p>
+<table style="border-collapse:collapse;background:#fff;font-family:'Times New Roman';font-size:11pt">
+<tr><th style="border:1px solid #000;padding:3px 8px;text-align:left">Opponent</th><th style="border:1px solid #000;padding:3px 8px;text-align:left">B-SA1 wins / matches</th><th style="border:1px solid #000;padding:3px 8px;text-align:left">B-SA2 wins / matches</th></tr>
+<tr><td style="border:1px solid #000;padding:3px 8px">Random</td><td style="border:1px solid #000;padding:3px 8px">38/40 (95.00%)</td><td style="border:1px solid #000;padding:3px 8px">39/40 (97.50%)</td></tr>
+<tr><td style="border:1px solid #000;padding:3px 8px">First legal options</td><td style="border:1px solid #000;padding:3px 8px">23/40 (57.50%)</td><td style="border:1px solid #000;padding:3px 8px">24/40 (60.00%)</td></tr>
+<tr><td style="border:1px solid #000;padding:3px 8px">Last legal options</td><td style="border:1px solid #000;padding:3px 8px">40/40 (100.00%)</td><td style="border:1px solid #000;padding:3px 8px">40/40 (100.00%)</td></tr>
+<tr><td style="border:1px solid #000;padding:3px 8px">All three controls</td><td style="border:1px solid #000;padding:3px 8px">101/120 (84.17%)</td><td style="border:1px solid #000;padding:3px 8px">103/120 (85.83%)</td></tr>
+</table>
+<p style="font-size:10pt"><i>Note.</i> The overall score averages the three opponent score rates; with equal budgets and no draws it equals the pooled match win rate. Mean decision times were 0.20 to 0.26 ms for B-SA1 and 0.92 to 1.57 ms for B-SA2. Source: [S5].</p>
+
+<h4>What the models learned</h4>
+<p>In the forest, the most important features were the energy still needed by the target Pokémon (0.52 of total importance), whether the option plays a card (0.21) and whether it attacks (0.10). The models mainly learned heuristic-v1's turn order: develop the board, attach energy where it is needed, then attack. [S2, S6]</p>
+
+<h4>Relationship to Kaggle results</h4>
+<p>B-SA1 was submitted on 29 November 2026 (submission 59140783, archive SHA-256 beginning fc96314e, the same archive used in the common benchmark). It passed validation and started at the default rating of 600.0. On 30 November 2026 at 13:03 PST, about 16 hours after upload, its displayed score was 6.1, below the heuristic-v1 baseline (17.4) and Revanth's B-SR1 (324.3) and B-SR2 (364.2) on the same page. Although B-SA1 tied or beat heuristic-v1 locally, the hosted ladder plays other teams' agents and decks, and this dated observation suggests the imitation tree does not transfer well to that setting. These are dated observations rather than final ratings. B-SA2 was packaged and tested but not uploaded at the time of writing. [S7]</p>
+<p style="font-size:10pt"><i>Figure S1.</i> Team B Kaggle submissions page on 30 November 2026 at 13:03 PST, showing B-SA1 (submission 59140783) with a displayed score of 6.1. [S7]</p>
+
+<h3>Discussion and Limitations</h3>
+<p>The random forest was an ineffective experiment. We expected averaging 100 trees to reduce variance and produce a stronger agent. It lowered test MSE from 14.94 to 12.32 but did not improve play: 45 versus 56 wins against heuristic-v1 locally and 0.858 versus 0.842 in the common benchmark, with overlapping intervals, while being about 19 times slower per decision and 30 times slower to fit. The agent only needs the ranking of a few legal options, and the single tree already ranked them like the teacher 93% of the time, so lower score error did not translate into better choices. Offline error is therefore diagnostic only; full-game results are the measure. [S1, S2, S6]</p>
+<p>Both models are limited by imitating heuristic-v1, including its mistakes, and only the official sample deck was used. Engine randomness is not seedable, so reruns differ by a few matches, and 100 matches give intervals of about ten percentage points either way. The local and common benchmarks use simple opponents and are separate from the hosted Kaggle ladder. Improving on the teacher would require a target with information it lacks, such as game outcomes, rather than a closer copy of its scores. The single tree was kept as the deployable model because it is equally strong, faster and easier to explain.</p>
+
+<h3>Contribution</h3>
+<p>Sadaf Fatima Syeda built Team B's shared evaluation helpers for logging experiments and summarizing best-of-three results with Wilson intervals, the sadaf-v1 feature pipeline and game-based split, and the B-SA1 and B-SA2 training, evaluation and Kaggle packaging workflows. She ran both models through the common benchmark, submitted B-SA1 to Kaggle, and, as Team B evidence owner, maintained the submission register and model registry, reviewed a teammate's pull request and organized her files into the team layout. She also prepared this methods and results section.</p>
+<p><b>Table S5.</b> Completed contribution by work area</p>
+<table style="border-collapse:collapse;background:#fff;font-family:'Times New Roman';font-size:11pt">
+<tr><th style="border:1px solid #000;padding:3px 8px;text-align:left">Work area</th><th style="border:1px solid #000;padding:3px 8px;text-align:left">Completed work</th></tr>
+<tr><td style="border:1px solid #000;padding:3px 8px">Evaluation and tracking</td><td style="border:1px solid #000;padding:3px 8px">Shared evaluation helpers, results logging, Wilson intervals, unit tests</td></tr>
+<tr><td style="border:1px solid #000;padding:3px 8px">Data and models</td><td style="border:1px solid #000;padding:3px 8px">Feature pipeline, game-based splits, decision tree and random forest scorers</td></tr>
+<tr><td style="border:1px solid #000;padding:3px 8px">Experiments</td><td style="border:1px solid #000;padding:3px 8px">Held out metrics, local matches, common benchmark, failure analysis</td></tr>
+<tr><td style="border:1px solid #000;padding:3px 8px">Submission and evidence</td><td style="border:1px solid #000;padding:3px 8px">Kaggle packages and B-SA1 upload, submission register, model registry, methods/results writing</td></tr>
+</table>
+
+<h4>Supporting Project Records</h4>
+<p style="font-size:10pt">The following project records support this section. Their labels S1 to S7 apply only to Sadaf Fatima Syeda's contribution.</p>
+<p style="font-size:10pt">[S1] S. F. Syeda, B-SA1 training and match record, 2026. Experiment B-20261122-132818-B-SA1, commit 2aedd30. Project record<br>
+[S2] S. F. Syeda, B-SA2 training and match record, 2026. Experiment B-20261122-132923-B-SA2, commit 94048e8. Project record<br>
+[S3] S. F. Syeda, sadaf-v1 feature pipeline and game-based split, 2026. Project record<br>
+[S4] S. F. Syeda, Portable model export, Kaggle entry point and equivalence test, 2026. Project record<br>
+[S5] S. F. Syeda, Common evaluation summaries and executed notebook, 24 November 2026. Runs 20261124T034339Z_8aa29cf1 and 20261124T034621Z_1480fb39. Project record<br>
+[S6] S. F. Syeda, Findings, feature importances and model comparison chart, 2026. Project record<br>
+[S7] S. F. Syeda, Kaggle submission screenshot and Team B submission register, 2026. Submission 59140783. Project record</p>
+</div>
