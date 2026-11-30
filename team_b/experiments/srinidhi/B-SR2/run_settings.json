@@ -1,0 +1,61 @@
+{
+  "feature_schema": "cabt-bc-v2",
+  "source": "kaggle-replay",
+  "dataset_sha256": "5c5d40f4f9d0ac8eea41d6d8c86d564996af31282bde1d0c10d77291d7353b2e",
+  "seed": 268,
+  "device": "cpu",
+  "torch_version": "2.14.0",
+  "epochs": 12,
+  "batch_size": 96,
+  "learning_rate": 0.004,
+  "data_split": {
+    "train": {
+      "episodes": 18,
+      "decisions": 5868
+    },
+    "validation": {
+      "episodes": 3,
+      "decisions": 971
+    },
+    "test": {
+      "episodes": 3,
+      "decisions": 1080
+    }
+  },
+  "episode_ids": {
+    "train": [
+      "125022961",
+      "125023115",
+      "125022675",
+      "125022690",
+      "125022743",
+      "125022952",
+      "125023121",
+      "125023125",
+      "125022654",
+      "125023126",
+      "125023086",
+      "125022825",
+      "125022792",
+      "125022509",
+      "125022873",
+      "125022701",
+      "125022704",
+      "125022688"
+    ],
+    "validation": [
+      "125022669",
+      "125022862",
+      "125022573"
+    ],
+    "test": [
+      "125022744",
+      "125023127",
+      "125023017"
+    ]
+  },
+  "test_references": {
+    "first_legal_accuracy": 0.2657407407407407,
+    "uniform_expected_accuracy": 0.19881680008964175
+  }
+}
