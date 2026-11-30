@@ -1,0 +1,118 @@
+{
+  "run_id": "20261130T233331Z_89edeb1e",
+  "team": "GROUP_PROGRAMMING_09_a",
+  "agent": "A-K1",
+  "protocol_id": "b5071f213a05c0f8ee5327291a90c82f7b7099d637cce01fb5452758cfaf2f8e",
+  "runtime_id": "9f51ad198a2a293ea5615df6a38654767c52eafbba358f8a671277eada6ffb73",
+  "candidate_archive_sha256": "17b97247f29c1bb9cd41f9532470bc092d6e9a71a61a0bcd7b43062706125ccb",
+  "selection_eligible": true,
+  "macro_match_score_rate": 0.7916666666666666,
+  "opponents": [
+    {
+      "run_id": "20261130T233331Z_89edeb1e",
+      "team": "GROUP_PROGRAMMING_09_a",
+      "agent": "A-K1",
+      "protocol_id": "b5071f213a05c0f8ee5327291a90c82f7b7099d637cce01fb5452758cfaf2f8e",
+      "runtime_id": "9f51ad198a2a293ea5615df6a38654767c52eafbba358f8a671277eada6ffb73",
+      "candidate_archive_sha256": "17b97247f29c1bb9cd41f9532470bc092d6e9a71a61a0bcd7b43062706125ccb",
+      "opponent": "sample_random",
+      "requested_matches": 40,
+      "valid_matches": 40,
+      "error_matches": 0,
+      "unfinished_or_unstarted_matches": 0,
+      "wins": 37,
+      "losses": 3,
+      "draws": 0,
+      "win_rate": 0.925,
+      "score_rate": 0.925,
+      "win_rate_wilson_95": [
+        0.8013576647568946,
+        0.9741639742254119
+      ],
+      "score_rate_hoeffding_95": [
+        0.7102652958266312,
+        1.0
+      ],
+      "games_played": 91,
+      "invalid_responses": 0,
+      "engine_rejections": 0,
+      "candidate_decisions": 1970,
+      "candidate_mean_decision_ms": 6.1763955005070095,
+      "candidate_max_decision_ms": 54.535885000007056,
+      "complete_and_valid": true
+    },
+    {
+      "run_id": "20261130T233331Z_89edeb1e",
+      "team": "GROUP_PROGRAMMING_09_a",
+      "agent": "A-K1",
+      "protocol_id": "b5071f213a05c0f8ee5327291a90c82f7b7099d637cce01fb5452758cfaf2f8e",
+      "runtime_id": "9f51ad198a2a293ea5615df6a38654767c52eafbba358f8a671277eada6ffb73",
+      "candidate_archive_sha256": "17b97247f29c1bb9cd41f9532470bc092d6e9a71a61a0bcd7b43062706125ccb",
+      "opponent": "first_options",
+      "requested_matches": 40,
+      "valid_matches": 40,
+      "error_matches": 0,
+      "unfinished_or_unstarted_matches": 0,
+      "wins": 18,
+      "losses": 22,
+      "draws": 0,
+      "win_rate": 0.45,
+      "score_rate": 0.45,
+      "win_rate_wilson_95": [
+        0.3070530781090492,
+        0.6017090820106794
+      ],
+      "score_rate_hoeffding_95": [
+        0.23526529582663122,
+        0.6647347041733688
+      ],
+      "games_played": 106,
+      "invalid_responses": 0,
+      "engine_rejections": 0,
+      "candidate_decisions": 1806,
+      "candidate_mean_decision_ms": 5.280944400332361,
+      "candidate_max_decision_ms": 45.12083200000916,
+      "complete_and_valid": true
+    },
+    {
+      "run_id": "20261130T233331Z_89edeb1e",
+      "team": "GROUP_PROGRAMMING_09_a",
+      "agent": "A-K1",
+      "protocol_id": "b5071f213a05c0f8ee5327291a90c82f7b7099d637cce01fb5452758cfaf2f8e",
+      "runtime_id": "9f51ad198a2a293ea5615df6a38654767c52eafbba358f8a671277eada6ffb73",
+      "candidate_archive_sha256": "17b97247f29c1bb9cd41f9532470bc092d6e9a71a61a0bcd7b43062706125ccb",
+      "opponent": "last_options",
+      "requested_matches": 40,
+      "valid_matches": 40,
+      "error_matches": 0,
+      "unfinished_or_unstarted_matches": 0,
+      "wins": 40,
+      "losses": 0,
+      "draws": 0,
+      "win_rate": 1.0,
+      "score_rate": 1.0,
+      "win_rate_wilson_95": [
+        0.9123783988027135,
+        1.0
+      ],
+      "score_rate_hoeffding_95": [
+        0.7852652958266312,
+        1.0
+      ],
+      "games_played": 80,
+      "invalid_responses": 0,
+      "engine_rejections": 0,
+      "candidate_decisions": 1495,
+      "candidate_mean_decision_ms": 5.231463424748566,
+      "candidate_max_decision_ms": 39.903522000031444,
+      "complete_and_valid": true
+    }
+  ],
+  "limitations": [
+    "Three simple controls only.",
+    "Native RNG is not seeded.",
+    "No hosted Kaggle acceptance check.",
+    "Uncertainty assumes independent matches.",
+    "Compare identical protocol IDs and review runtime differences."
+  ]
+}
