@@ -88,9 +88,12 @@ Game-level splitting was used to reduce data leakage between training, validatio
 
 | Metric | A-K1 | A-K2 |
 |---|---:|---:|
-| Reported held-out accuracy | 86.41% | 93.59% |
-| Reported held-out loss | 0.8010 | 0.7924 |
-| Reported training validation loss | 0.7725 | 0.8345 |
+| Verified held-out accuracy | 86.4103% | 93.5897% |
+| Verified held-out loss | 0.80096224 | 0.79235658 |
+| Verified validation loss | 0.83488220 | 0.83452606 |
+| Validation accuracy | 84.6011% | 93.5065% |
+| Training loss | 0.82305695 | 0.84241090 |
+| Training accuracy | 85.5160% | 92.2258% |
 | Trainable parameters | 14,977 | 11,777 |
 
 A-K2 achieved higher reported held-out agreement with the heuristic teacher while using approximately 21.4% fewer parameters than A-K1.
@@ -103,9 +106,9 @@ These results measure imitation accuracy, not battle win rate.
 
 Independent checkpoint evaluation identified an A-K1 validation loss of approximately 0.83488, compared with the previously documented value of 0.7725.
 
-The discrepancy requires reconciliation against the saved checkpoint, validation split, and loss calculation. The original training-reported value is retained for transparency and should not be interpreted as the independently verified checkpoint loss.
+The discrepancy was resolved on November 30, 2026, by evaluating the original saved checkpoints on CPU using PyTorch 2.14.0 and the existing validation split. The verified A-K1 validation loss is 0.83488220. The previous value of 0.7725 is superseded. The cause of the original discrepancy is unknown.
 
-The reported A-K2 held-out accuracy also remains subject to independent metric reconciliation.
+A-K2 held-out accuracy was independently verified as 93.5897%. Both checkpoints were evaluated without retraining.
 
 ### 6. Common Agent Battle Evaluation
 
@@ -151,13 +154,29 @@ Run ID: `20261130T233331Z_89edeb1e`
 
 The latest A-K1 evaluation is a separate run from the initial evaluation. Both results are retained because the native runtime RNG is not seeded.
 
+
+#### Latest A-K2 Evaluation — November 30, 2026
+
+Run ID: `20261130T235016Z_f05a22ac`
+
+- Overall common evaluation score: **85.83%**
+- Separate CSV and JSON summaries are available under
+  `team_a/experiments/kavya/A-K2/`.
+
+#### Latest Common Evaluation Comparison
+
+| Model | Overall Match Score |
+|---|---:|
+| A-K1 | 79.17% |
+| A-K2 | 85.83% |
+
 #### Evaluation Limitations
 
 - Evaluation uses three simple reference opponents.
 - Native runtime randomness is not seeded.
 - Common evaluation scores are not official Kaggle leaderboard scores.
 - Hosted Kaggle performance must be documented separately.
-- Separate A-K2 CSV and JSON evaluation summaries remain pending repository upload.
+- Separate A-K1 and A-K2 CSV and JSON evaluation summaries are available in the repository.
 
 ### 7. Kaggle Deployment
 
@@ -188,6 +207,24 @@ Each Kaggle submission archive contains:
 | A-K2 | 2.72 × 10⁻⁵ |
 
 Both models passed local standalone archive and inference checks.
+
+
+#### Hosted Kaggle Submission Results
+
+| Model | Submission | Status | Observed Score |
+|---|---|---|---:|
+| A-K1 | A-K1.tar.gz | Complete | 295.8 |
+| A-K2 | A-K2.tar.gz | Complete | 240.4 |
+
+Scores observed on November 30, 2026.
+Hosted Kaggle scores may change and are separate from
+common evaluation scores.
+
+Evidence:
+- `team_a/submissions/kavya/kaggle_submission.png`
+- `team_a/submissions/kavya/submission_details.json`
+
+Exact submission IDs and timestamps are unavailable.
 
 ### 8. Kaggle Packaging Script
 
@@ -247,7 +284,11 @@ These packaging tests verify archive integrity. Newly generated archive hashes d
 - `A-K1/comparison_summary.csv`
 - `A-K1/comparison_summary.json`
 
-Separate A-K2 evaluation summaries will be added subsequently.
+- `A-K2/comparison_summary.csv`
+- `A-K2/comparison_summary.json`
+- `training_metrics.csv`
+- `training_metrics.json`
+- `checkpoint_evaluation.log`
 
 #### Submission Artifacts
 
@@ -295,7 +336,7 @@ Open the corresponding common evaluation notebook in Google Colab, upload the of
 | State and action feature engineering | Completed |
 | A-K1 architecture and training | Completed |
 | A-K2 architecture and training | Completed |
-| Held-out imitation evaluation | Completed; metric reconciliation pending |
+| Held-out imitation evaluation | Completed and verified |
 | Agent legality testing | Completed |
 | Common battle evaluation | Completed for both models |
 | Standalone Kaggle inference implementation | Completed |
@@ -304,10 +345,12 @@ Open the corresponding common evaluation notebook in Google Colab, upload the of
 | Reusable packaging script | Implemented and tested |
 | Evaluation notebook upload | Completed |
 | A-K1 evaluation CSV and JSON upload | Completed |
-| A-K2 evaluation CSV and JSON upload | Pending |
+| A-K2 evaluation CSV and JSON upload | Completed |
 | Original archives and checkpoint upload | Pending |
-| Kaggle screenshots and submission details | Pending |
-| Training logs and shared registry updates | Pending |
+| Kaggle screenshots and submission details | Completed |
+| Checkpoint evaluation metrics and log | Completed |
+| Historical epoch-by-epoch training logs | Not recovered |
+| Shared registry updates | Completed |
 
 ### 12. Conclusion
 

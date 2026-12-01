@@ -1,7 +1,7 @@
 {
   "member": "Kavya Ayyappan",
   "team": "A",
-  "status": "planned",
+  "status": "completed",
   "models": [
     {
       "id": "A-K1",
@@ -9,8 +9,25 @@
       "module": "model_1.py",
       "objective": "Matched imitation objective/data for both candidate scorers",
       "planned_submission_day": 3,
-      "trained": false,
-      "submission_id": null
+      "trained": true,
+      "submission_id": null,
+      "evaluated": true,
+      "submitted": true,
+      "parameters": 14977,
+      "training_loss": 0.82305695,
+      "training_accuracy": 0.85516,
+      "validation_loss": 0.8348822,
+      "validation_accuracy": 0.846011,
+      "held_out_loss": 0.80096224,
+      "held_out_accuracy": 0.864103,
+      "common_evaluation_score": 0.7916666666666666,
+      "common_evaluation_run_id": "20261130T233331Z_89edeb1e",
+      "submission_status": "Complete",
+      "submission_date_approx": "2026-11-25",
+      "observed_kaggle_score": 295.8,
+      "rating_observed_at": "2026-11-30",
+      "evaluated_archive_sha256": "17b97247f29c1bb9cd41f9532470bc092d6e9a71a61a0bcd7b43062706125ccb",
+      "evaluation_summary": "team_a/experiments/kavya/A-K1/comparison_summary.json"
     },
     {
       "id": "A-K2",
@@ -18,10 +35,40 @@
       "module": "model_2.py",
       "objective": "Matched imitation objective/data for both candidate scorers",
       "planned_submission_day": 5,
-      "trained": false,
-      "submission_id": null
+      "trained": true,
+      "submission_id": null,
+      "evaluated": true,
+      "submitted": true,
+      "parameters": 11777,
+      "training_loss": 0.8424109,
+      "training_accuracy": 0.922258,
+      "validation_loss": 0.83452606,
+      "validation_accuracy": 0.935065,
+      "held_out_loss": 0.79235658,
+      "held_out_accuracy": 0.935897,
+      "common_evaluation_score": 0.8583333333333334,
+      "common_evaluation_run_id": "20261130T235016Z_f05a22ac",
+      "submission_status": "Complete",
+      "submission_date_approx": "2026-11-25",
+      "observed_kaggle_score": 240.4,
+      "rating_observed_at": "2026-11-30",
+      "evaluated_archive_sha256": "1e6a42fa5534948744e2afd9b2ed9e4281e0ce4535cd0e8517773a7a7c33235b",
+      "evaluation_summary": "team_a/experiments/kavya/A-K2/comparison_summary.json"
     }
   ],
   "input_schema_version": "draft-v0",
-  "data_contract": null
+  "data_contract": null,
+  "metric_reconciliation": {
+    "model_id": "A-K1",
+    "previous_readme_validation_loss": 0.7725,
+    "verified_checkpoint_validation_loss": 0.8348822,
+    "status": "verified",
+    "reason_for_original_discrepancy": "unknown"
+  },
+  "evidence": {
+    "training_metrics": "team_a/experiments/kavya/training_metrics.json",
+    "checkpoint_evaluation_log": "team_a/experiments/kavya/checkpoint_evaluation.log",
+    "submission_details": "team_a/submissions/kavya/submission_details.json",
+    "kaggle_screenshot": "team_a/submissions/kavya/kaggle_submission.png"
+  }
 }
