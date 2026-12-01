@@ -3,8 +3,8 @@
 **Primary responsibility:** Team B simulator, card data, heuristic baseline, packages and uploads.
 
 **Status (30 Nov 2026):** B-C1 and B-C2 are trained and evaluated locally (Colab run
-`B-20261201-004911`, commit `4e8f0d6`). Both were uploaded to Kaggle on 30 Nov 2026 and passed
-validation (Complete, initial rating 600.0).
+`B-20261201-004911`, commit `4e8f0d6`). Both were uploaded to Kaggle on 30 Nov 2026 (B-C1 submission
+59183074, B-C2 submission 59183145) and passed validation (Complete, initial rating 600.0).
 
 | ID | Architecture | vs heuristic-v1 (50 BO3) | vs random (50 BO3) | vs first (50 BO3) | ms / decision |
 | --- | --- | --- | --- | --- | --- |
@@ -104,6 +104,6 @@ python3 -m team_b.src.models.chelsi.package --model mlp      # B-C2
 
 ## Remaining
 
-- Add both Kaggle submission IDs and later ratings to `submissions/chelsi/` and `register.csv`.
+- Add later Kaggle ratings as dated observations in `submissions/chelsi/` and `register.csv`.
 - Run both archives through the common evaluation notebook (`06_Common_Agent_Evaluation.ipynb`).
 - B-BASE: add the Kaggle submission ID and a screenshot to `submissions/chelsi/B-BASE/`.

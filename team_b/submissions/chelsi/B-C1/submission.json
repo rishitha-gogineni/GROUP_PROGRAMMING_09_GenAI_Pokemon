@@ -4,11 +4,11 @@
   "model_id": "B-C1",
   "commit": "4e8f0d6",
   "artifact_hash": "sha256:01d735e7b5d5441ab973df6fc48240630464931b793811abc27fc4af6da54e40",
-  "submission_id": null,
+  "submission_id": "59183074",
   "submitted_at": "2026-11-30T16:59-08:00 (approx.)",
   "validation_status": "complete",
   "rating": "600.0",
-  "notes": "Uploaded by Chelsi (Kaggle user Chelsi512); validation Complete; 600.0 is the initial rating shown at 2026-11-30 17:06 PST, not a settled score; screenshot team_b/submissions/chelsi/B-C1/Kaggle_B-C1_B-C2_submissions_2026-11-30_1706_PST.png; archive built in Colab run B-20261201-004911 from commit 4e8f0d6; submission ID to be filled from Kaggle",
+  "notes": "Uploaded by Chelsi (Kaggle user Chelsi512); validation Complete; 600.0 is the initial rating shown at 2026-11-30 17:06 PST, not a settled score; screenshot team_b/submissions/chelsi/B-C1/Kaggle_B-C1_B-C2_submissions_2026-11-30_1706_PST.png; archive built in Colab run B-20261201-004911 from commit 4e8f0d6",
   "rating_observed_at": "2026-11-30T17:06-08:00",
   "screenshot": "Kaggle_B-C1_B-C2_submissions_2026-11-30_1706_PST.png"
 }
