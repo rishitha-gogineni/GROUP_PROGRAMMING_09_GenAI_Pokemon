@@ -8,7 +8,7 @@ Team A is part of Group 9's shared DATA 266 project. This page links to the code
 | --- | --- | --- | --- |
 | Rishitha Gogineni | A-R1 linear scorer; A-R2 MLP scorer | [Models](src/models/rishitha/) | [Notebook index](notebooks/rishitha/) |
 | Kavya Ayyappan | A-K1 concatenated MLP; A-K2 separate encoders | [Models](src/models/kavya/) | See member documentation |
-| Shashira Guntuka | A-S1 candidate-value network; A-S2 dueling-style value network (both fitted to heuristic scores) | [Models](src/models/shashira/) | [A-S1](notebooks/shashira/06_Common_Evaluation_A-S1.ipynb), [A-S2](notebooks/shashira/06_Common_Evaluation_A-S2.ipynb) |
+| Shashira Guntuka | A-S1 candidate-value network; A-S2 dueling-style value network (both fitted to heuristic scores); A-S1-DQN and A-S2-DQN, real DQN and dueling DQN trained from game outcomes | [Models](src/models/shashira/), [DQN experiments](experiments/shashira/dqn/) | [A-S1](notebooks/shashira/06_Common_Evaluation_A-S1.ipynb), [A-S2](notebooks/shashira/06_Common_Evaluation_A-S2.ipynb) |
 | Jiayi Liang | A-J1 linear policy; A-J2 MLP policy | [Models](src/models/jiayi/) | [Training](notebooks/jiayi/AJ1_AJ2_Policy_Training.ipynb), [heuristic evaluation](notebooks/jiayi/AJ1_AJ2_Policy_Evaluation.ipynb), [self-play](notebooks/jiayi/AJ1_AJ2_Policy_Self_Play.ipynb) |
 
 ## Common evaluation
@@ -42,6 +42,7 @@ To evaluate another candidate:
 * [Kavya's saved checkpoints](experiments/kavya/) and [model explanation](src/models/kavya/).
 * [Jiayi's common evaluation records](experiments/jiayi/) and [model methods](src/models/jiayi/).
 * [Shashira's experiment records](experiments/shashira/) and [model methods](src/models/shashira/).
+* [Shashira's DQN experiments](experiments/shashira/dqn/): game-outcome training, results table, per-run logs and the failed first round. In 1,500 games against the heuristic, A-S1-DQN won 54.3% and A-S2-DQN won 54.0%. These DQN packages have no Colab common evaluation, so they are not in the table above.
 
 The energy attachment pilot passed its execution checks but did not establish a reliable improvement and was not adopted. The earlier A-R2 experiment improved teacher imitation without establishing stronger gameplay. Both remain documented ineffective approaches; keep individual-game results separate from common match scores.
 
@@ -49,7 +50,7 @@ The energy attachment pilot passed its execution checks but did not establish a 
 
 [Submission index and register](submissions/) separate official evidence from local evaluation. The supplied screenshot received on 27 November shows Rishitha's A-R1 Complete at 268.3, A-R2 at 242.6, heuristic at 251.9 and random at 11.5. Earlier observations, including A-R1 at 828.8, remain in the dated history. These are snapshots, not current ratings. Submission IDs and exact observation times are unavailable in the image.
 
-The same supplied screenshot shows Complete entries for Kavya and Jiayi. Jiayi's evidence shows A-J1 at 271.7 and A-J2 at 313.5. [Jiayi's Kaggle screenshot](submissions/jiayi/A-J1-J2/Kaggle_AJ1_AJ2.png). A screenshot does not verify uploaded archive bytes. [Preserved Team A screenshot](submissions/rishitha/evidence/team_a_submissions_received_20261127.png).
+The same supplied screenshot shows Complete entries for Kavya and Jiayi. Jiayi's evidence shows A-J1 at 271.7 and A-J2 at 313.5. [Jiayi's Kaggle screenshot](submissions/jiayi/A-J1-J2/Kaggle_AJ1_AJ2.png). Shashira's readings from one screenshot taken at 13:59 PST on 30 November are A-S1 269.2, A-S2 250.2, A-S1-DQN 260.2 and A-S2-DQN 293.4. A-S1 and A-S2-DQN were disabled by Kaggle's active-submission limit, so their scores are frozen. A first A-S1-DQN copy, frozen early at 448.1, was replaced by a resubmission after a missing module caused a validation failure. [Shashira's Kaggle screenshot](submissions/shashira/Kaggle_all_submissions_2026-11-30_1359_PST.png) and [register notes](submissions/shashira/). A screenshot does not verify uploaded archive bytes. [Preserved Team A screenshot](submissions/rishitha/evidence/team_a_submissions_received_20261127.png).
 
 ## Reproduce the work
 
