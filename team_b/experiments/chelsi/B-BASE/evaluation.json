@@ -1,0 +1,42 @@
+{
+  "model_id": "B-BASE",
+  "source": "Transcribed from team_b/experiments/results.csv (rows recorded by scripts/evaluate.py --record on 2026-11-22). The per-game JSON went to team_b/outputs/, which is git-ignored, and is not in the repository.",
+  "results": {
+    "random": {
+      "experiment_id": "B-20261122-183734-heuristic-vs-random",
+      "date": "2026-11-22",
+      "matches": "200",
+      "wins": "197",
+      "losses": "3",
+      "draws": "0",
+      "win_rate": "0.985",
+      "interval_method": "wilson95",
+      "interval_lower": "0.9568",
+      "interval_upper": "0.9949",
+      "invalid_responses": "0",
+      "crashes": "0",
+      "mean_decision_ms": "0.0082",
+      "fallback_fraction": "0.0",
+      "status": "measured_local",
+      "notes": "baseline_v1 freeze vs random; sample deck both sides; local cabt engine; engine RNG not seedable"
+    },
+    "first": {
+      "experiment_id": "B-20261122-183735-heuristic-vs-first",
+      "date": "2026-11-22",
+      "matches": "200",
+      "wins": "103",
+      "losses": "97",
+      "draws": "0",
+      "win_rate": "0.515",
+      "interval_method": "wilson95",
+      "interval_lower": "0.4461",
+      "interval_upper": "0.5833",
+      "invalid_responses": "0",
+      "crashes": "0",
+      "mean_decision_ms": "0.0077",
+      "fallback_fraction": "0.0",
+      "status": "measured_local",
+      "notes": "baseline_v1 freeze vs first; sample deck both sides; local cabt engine; engine RNG not seedable"
+    }
+  }
+}

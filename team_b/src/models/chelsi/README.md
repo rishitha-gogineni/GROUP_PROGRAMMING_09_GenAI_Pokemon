@@ -1,24 +1,89 @@
-# Chelsi Shulamit Elthuri
+# Chelsi Shulamit Elthuri (Team B, GROUP_PROGRAMMING_09_b)
 
-**Primary responsibility:** Team B simulator, card data, baseline, packages and uploads.
+**Primary responsibility:** Team B simulator, card data, heuristic baseline, packages and uploads.
 
-| ID | Planned architecture |
+**Status (30 Nov 2026):**
+
+| ID | Architecture | Status |
+| --- | --- | --- |
+| B-BASE | Rule-based heuristic scorer (`heuristic-v1`) | Merged (PR #2). Local: 197–3 vs random, 103–97 vs first (200 BO3 each). Kaggle validation complete. |
+| B-C1 | Linear contextual card-action scorer | Implemented and unit-tested. **Not trained yet.** |
+| B-C2 | Small card-action MLP | Implemented and unit-tested. **Not trained yet.** |
+
+No B-C1/B-C2 training, evaluation or Kaggle results exist yet. They will be added from the run of
+`team_b/notebooks/chelsi/B-C_training_colab.ipynb`.
+
+## Approach
+
+Both models regress Chelsi's `teacher_option_scores` (heuristic-v1 preferences, **not** true
+action values) with MSE and plug into the team contract `score_options(state, options)`. The
+model ranks the legal options. How many options to pick follows heuristic-v1's rule
+(`baseline._selection_count`), so only the ranking is learned. `safe_agent` replaces any illegal
+output with a legal one.
+
+- **Data:** 300 heuristic-vs-random games with every decision from both players. The split is
+  by **whole game**, 70/15/15. This is the same recipe as B-SA1/B-SA2, so the four learners can
+  be compared directly.
+- **Option features:** Sadaf's `encode_option` (sadaf-v1, 59 numbers), shared with B-SA1/B-SA2.
+- **B-C1 (linear):** the state is a decision-context group one-hot (8) plus 4 board flags (bench
+  empty, bench full, stalled turn, low-HP active). `model_1.make_row` **crosses** state with
+  option: group × option features, plus option-type × card-type and option-type × flags in the
+  main-turn context. That gives 668 features. A state-only term would add the same constant to
+  every option and could never change the ranking. Ridge regression is solved in closed form,
+  with L2 ∈ {0.01, 0.1, 1, 10, 100} chosen on validation MSE.
+- **B-C2 (MLP):** input is Sadaf's `encode_state` (68) plus `encode_option` (59) = 127, z-scored
+  with training statistics. Two ReLU layers (64, 32), Adam (lr 1e-3, batch 256, weight decay
+  1e-5), up to 60 epochs with early stopping on validation MSE (patience 8). Targets are ÷100.
+- **Metrics:** MSE and top-1 agreement with the teacher (offline diagnostics only), then BO3
+  matches vs heuristic-v1, random and first-option, with fallbacks and invalid responses counted.
+
+numpy is needed for **training only**. Weights are saved as JSON, and scoring/loading use the
+standard library, so the Kaggle agent needs no extra packages.
+
+## Files
+
+| File | Purpose |
 | --- | --- |
-| B-C1 | Linear contextual card-action scorer |
-| B-C2 | Small card-action MLP |
+| `features.py` | B-C1 state encoder, data collection, split by game, offline metrics, game policy |
+| `model_1.py` | B-C1 linear scorer: `make_row` interactions, ridge fit, JSON save/load |
+| `model_2.py` | B-C2 MLP: numpy training, pure-Python scoring, JSON save/load |
+| `train.py` | Collect → fit both → offline metrics → BO3 evaluation → evidence JSON (+ `--record`) |
+| `kaggle_main.py` | Kaggle entry point; falls back to heuristic-v1 if the weights can't load |
+| `package.py` | Builds `team_b/outputs/B-C1.tar.gz` / `B-C2.tar.gz` and smoke-tests them |
+| `plan.json` | Model status and evidence paths |
+| `weights/B-C1.json`, `weights/B-C2.json` | Trained weights, written by `train.py` (not present until trained) |
 
-**Objective:** Regress documented own-team heuristic scores with matched data and targets.
+The heuristic baseline itself lives in the shared modules `team_b/src/baseline.py` (policy and
+teacher scores), `simulator.py`, `adapter.py`, `engine.py` and `card_features.py`, because the
+whole team imports them.
 
-## Tasks
+### Folder layout (team convention)
 
-- **Days 1-2:** Runtime/baseline/response handler; validate card grain and joins; baseline upload.
-- **Days 3-4:** Fit scorer pair; B-C1 upload Day 3 and B-C2 Day 4.
-- **Days 5-7:** Repair packages; evidence; card/baseline methods, visuals and presentation.
+```text
+team_b/notebooks/chelsi/                 Colab training/evaluation notebook (+ executed copy)
+team_b/experiments/chelsi/<MODEL_ID>/    run_settings.json, training_metrics.json, evaluation.json
+team_b/submissions/chelsi/<MODEL_ID>/    Kaggle screenshots and submission record
+team_b/src/models/chelsi/                source, weights/, plan.json, this README
+```
 
-## Handoff and evidence
+## Reproduce
 
-Implement both modules behind the team's candidate-scoring contract. Specify supported contexts, targets, loss, train/validation/held-out match groups, normalization and compute budget. Keep a valid full-response adapter for other decisions.
+Colab (recommended, since it uses the official Linux engine): open
+`team_b/notebooks/chelsi/B-C_training_colab.ipynb`, run all, and upload the official competition ZIP.
 
-For linear models include state-option interaction features when needed; an additive state-only constant cannot change the option ranking. For actor-critic/value models name the actual training objective: supervised warm starts are not automatically PPO/DQN. Compare the deployed policies as well as fitting metrics.
+Locally, with the engine in `team_b/data/raw/` (see the [Team B README](../../../README.md))
+and numpy installed:
 
-Update the model registry, measured experiment log, official submission register and actual contributions. Supply architecture diagrams/configs, artifacts and reproducible commands. These files are placeholders; no implementation, training or performance is claimed.
+```bash
+python3 -m unittest discover -s team_b/tests -t .
+python3 -m team_b.src.models.chelsi.train --model both --games 300 --matches 50 --record
+python3 -m team_b.src.models.chelsi.package --model linear   # B-C1
+python3 -m team_b.src.models.chelsi.package --model mlp      # B-C2
+```
+
+## Remaining
+
+- Run the notebook, then commit the weights, `experiments/chelsi/B-C1|B-C2/` and results rows.
+- Upload `B-C1.tar.gz` and `B-C2.tar.gz` to Kaggle, then record IDs, hashes and screenshots in
+  `team_b/submissions/chelsi/` and `register.csv`.
+- B-BASE: add the Kaggle submission ID and a screenshot to `submissions/chelsi/B-BASE/`.

@@ -1,0 +1,26 @@
+{
+  "model_id": "B-BASE",
+  "architecture": "Rule-based heuristic scorer (heuristic-v1)",
+  "member": "Chelsi Shulamit Elthuri",
+  "commit": "c3b5bb4",
+  "source": "team_b/src/baseline.py (heuristic_response / teacher_option_scores)",
+  "trained": false,
+  "notes": "Hand-written rules; no training. Also the teacher for B-C1, B-C2, B-SA1 and B-SA2.",
+  "evaluation": {
+    "unit": "best_of_three_match",
+    "seat_protocol": "alternating",
+    "matches": 200,
+    "seed": 7,
+    "deck_hash": "3319d8cf41dd",
+    "opponent_deck_hash": "3319d8cf41dd",
+    "engine_seeded": false
+  },
+  "opponents": [
+    "random",
+    "first"
+  ],
+  "commands": [
+    "python3 -m team_b.scripts.evaluate --agent heuristic --opponent random --matches 200 --seed 7 --record",
+    "python3 -m team_b.scripts.evaluate --agent heuristic --opponent first --matches 200 --seed 7 --record"
+  ]
+}

@@ -1,27 +1,41 @@
 {
   "member": "Chelsi Shulamit Elthuri",
   "team": "B",
-  "status": "planned",
+  "status": "implemented_awaiting_training",
   "models": [
     {
       "id": "B-C1",
       "architecture": "Linear contextual card-action scorer",
       "module": "model_1.py",
-      "objective": "Regress documented own-team heuristic scores with matched data and targets",
+      "objective": "Regress teacher_option_scores (heuristic-v1) with MSE; rank legal options",
       "planned_submission_day": 3,
       "trained": false,
-      "submission_id": null
+      "submission_id": null,
+      "implemented": true,
+      "weights": "weights/B-C1.json",
+      "evidence": "team_b/experiments/chelsi/B-C1/",
+      "features": "668 = context group x option (sadaf-v1) + main-turn option-type x card-type / flags"
     },
     {
       "id": "B-C2",
       "architecture": "Small card-action MLP",
       "module": "model_2.py",
-      "objective": "Regress documented own-team heuristic scores with matched data and targets",
+      "objective": "Regress teacher_option_scores (heuristic-v1) with MSE; rank legal options",
       "planned_submission_day": 4,
       "trained": false,
-      "submission_id": null
+      "submission_id": null,
+      "implemented": true,
+      "weights": "weights/B-C2.json",
+      "evidence": "team_b/experiments/chelsi/B-C2/",
+      "features": "127 = sadaf-v1 state (68) + option (59), z-scored; hidden (64, 32) ReLU"
     }
   ],
-  "input_schema_version": "draft-v0",
-  "data_contract": null
+  "input_schema_version": "chelsi-v1 (option features sadaf-v1)",
+  "data_contract": "teacher_option_scores (heuristic-v1); heuristic-vs-random games split by whole game 70/15/15",
+  "baseline": {
+    "id": "B-BASE",
+    "source": "team_b/src/baseline.py",
+    "evidence": "team_b/experiments/chelsi/B-BASE/",
+    "submission": "team_b/submissions/chelsi/B-BASE/"
+  }
 }
