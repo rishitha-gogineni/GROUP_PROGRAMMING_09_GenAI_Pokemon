@@ -2,16 +2,37 @@
 
 **Primary responsibility:** Team B simulator, card data, heuristic baseline, packages and uploads.
 
-**Status (30 Nov 2026):**
+**Status (30 Nov 2026):** B-C1 and B-C2 are trained and evaluated locally (Colab run
+`B-20261201-004911`, commit `4e8f0d6`). Both archives are built and smoke-tested. **Kaggle upload is
+pending.**
 
-| ID | Architecture | Status |
+| ID | Architecture | vs heuristic-v1 (50 BO3) | vs random (50 BO3) | vs first (50 BO3) | ms / decision |
+| --- | --- | --- | --- | --- | --- |
+| B-BASE | Rule-based heuristic scorer (`heuristic-v1`) | n/a | 197–3 of 200 | 103–97 of 200 | 0.008 |
+| B-C1 | Linear contextual scorer (668 features, L2 0.01) | 23–27, 46% (95% CI 33–60%) | 50–0 | 22–28, 44% (31–58%) | 0.45 |
+| B-C2 | Small MLP (127→64→32→1, 10,305 parameters) | 27–23, 54% (95% CI 40–67%) | 49–1 | 29–21, 58% (44–71%) | 3.6–3.9 |
+
+All runs had 0 invalid responses, 0 fallbacks and 0 aborted games. The engine shuffles are not
+seedable, so reruns differ by a few matches.
+
+| Offline (held-out test games) | MSE vs teacher | Top-1 agreement with teacher |
 | --- | --- | --- |
-| B-BASE | Rule-based heuristic scorer (`heuristic-v1`) | Merged (PR #2). Local: 197–3 vs random, 103–97 vs first (200 BO3 each). Kaggle validation complete. |
-| B-C1 | Linear contextual card-action scorer | Implemented and unit-tested. **Not trained yet.** |
-| B-C2 | Small card-action MLP | Implemented and unit-tested. **Not trained yet.** |
+| B-C1 | 59.4 | 88.5% |
+| B-C2 | 14.5 | 95.4% |
 
-No B-C1/B-C2 training, evaluation or Kaggle results exist yet. They will be added from the run of
-`team_b/notebooks/chelsi/B-C_training_colab.ipynb`.
+**Findings:**
+- The MLP fits the teacher far better than the linear model (MSE 14.5 vs 59.4) and plays at least
+  as well. Neither result separates from heuristic-v1, since both intervals include 50%. That is
+  expected when imitating the teacher's own scores.
+- B-C1's L2 strength barely mattered (val MSE 71.57–71.82 for 0.01–10). The linear model is limited
+  by its features, not by overfitting.
+- B-C2's best validation epoch was 56 of the 60-epoch budget, so a longer run may still improve it.
+- B-C2 is about 8× slower per decision than B-C1 but still far inside Kaggle's limits (worst
+  smoke-test decision 60 ms).
+
+Evidence: `team_b/experiments/chelsi/B-C1|B-C2/` (run settings, training metrics with per-epoch
+history and L2 search, per-match outcomes), rows in `team_b/experiments/results.csv`, executed
+notebook `team_b/notebooks/chelsi/B-C_training_colab_executed.ipynb`.
 
 ## Approach
 
@@ -51,7 +72,7 @@ standard library, so the Kaggle agent needs no extra packages.
 | `kaggle_main.py` | Kaggle entry point; falls back to heuristic-v1 if the weights can't load |
 | `package.py` | Builds `team_b/outputs/B-C1.tar.gz` / `B-C2.tar.gz` and smoke-tests them |
 | `plan.json` | Model status and evidence paths |
-| `weights/B-C1.json`, `weights/B-C2.json` | Trained weights, written by `train.py` (not present until trained) |
+| `weights/B-C1.json`, `weights/B-C2.json` | Trained weights exactly as packaged (`chelsi_model.json` in each archive) |
 
 The heuristic baseline itself lives in the shared modules `team_b/src/baseline.py` (policy and
 teacher scores), `simulator.py`, `adapter.py`, `engine.py` and `card_features.py`, because the
@@ -83,7 +104,7 @@ python3 -m team_b.src.models.chelsi.package --model mlp      # B-C2
 
 ## Remaining
 
-- Run the notebook, then commit the weights, `experiments/chelsi/B-C1|B-C2/` and results rows.
-- Upload `B-C1.tar.gz` and `B-C2.tar.gz` to Kaggle, then record IDs, hashes and screenshots in
-  `team_b/submissions/chelsi/` and `register.csv`.
+- Upload `B-C1.tar.gz` and `B-C2.tar.gz` to Kaggle, then record submission IDs, ratings and
+  screenshots in `team_b/submissions/chelsi/` and `register.csv`. The archive hashes are already recorded.
+- Run both archives through the common evaluation notebook (`06_Common_Agent_Evaluation.ipynb`).
 - B-BASE: add the Kaggle submission ID and a screenshot to `submissions/chelsi/B-BASE/`.

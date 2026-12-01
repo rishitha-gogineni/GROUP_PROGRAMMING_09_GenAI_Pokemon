@@ -1,6 +1,6 @@
 model_id,team,member,architecture,objective,status,commit,artifact_hash,experiment_id
-B-C1,B,Chelsi Shulamit Elthuri,Linear contextual card-action scorer,Regress teacher_option_scores (heuristic-v1) with MSE; same games and split as B-SA1/B-SA2,implemented_not_trained,,,
-B-C2,B,Chelsi Shulamit Elthuri,Small card-action MLP,Regress teacher_option_scores (heuristic-v1) with MSE; same games and split as B-SA1/B-SA2,implemented_not_trained,,,
+B-C1,B,Chelsi Shulamit Elthuri,Linear contextual card-action scorer,Regress teacher_option_scores (heuristic-v1) with MSE; same games and split as B-SA1/B-SA2,trained_evaluated_local,4e8f0d6,ccf11cc6c740,B-20261201-004911-B-C1
+B-C2,B,Chelsi Shulamit Elthuri,Small card-action MLP,Regress teacher_option_scores (heuristic-v1) with MSE; same games and split as B-SA1/B-SA2,trained_evaluated_local,4e8f0d6,6890d6195a3f,B-20261201-004911-B-C2
 B-SA1,B,Sadaf Fatima Syeda,Decision Tree regressor,Regress same teacher-score targets on same state-option feature data,trained_submitted,2aedd30,37da347ac6b7,B-20261122-132818-B-SA1
 B-SA2,B,Sadaf Fatima Syeda,Random Forest regressor,Regress same teacher-score targets on same state-option feature data,trained_evaluated_local,94048e8,d1416f728027,B-20261122-132923-B-SA2
 B-B1,B,Bhavyasree Kondi,Shared actor-critic backbone,Actor imitation warm start plus documented critic fitting; genuine on-policy PPO only if feasible,planned,,,

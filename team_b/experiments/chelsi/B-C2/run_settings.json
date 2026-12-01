@@ -1,0 +1,74 @@
+{
+  "experiment_id": "B-20261201-004911-B-C2",
+  "model_id": "B-C2",
+  "architecture": "Small card-action MLP",
+  "member": "Chelsi Shulamit Elthuri",
+  "commit": "4e8f0d6",
+  "schema_version": "chelsi-v1",
+  "option_features": "sadaf-v1 encode_option (59)",
+  "state_features": "sadaf-v1 encode_state (68)",
+  "target": "teacher_option_scores (heuristic-v1)",
+  "objective": "regression (MSE)",
+  "data": {
+    "source": "heuristic-v1 vs random self-play, both players' decisions",
+    "games": 300,
+    "split": "by whole game 70/15/15",
+    "split_seed": 0,
+    "sizes": {
+      "train": {
+        "games": 210,
+        "decisions": 6451,
+        "option_rows": 31967
+      },
+      "val": {
+        "games": 45,
+        "decisions": 1282,
+        "option_rows": 6347
+      },
+      "test": {
+        "games": 45,
+        "decisions": 1383,
+        "option_rows": 6821
+      }
+    },
+    "deck": "deck_sample.csv both sides",
+    "deck_hash": "3319d8cf41dd"
+  },
+  "model": {
+    "hidden": [
+      64,
+      32
+    ],
+    "lr": 0.001,
+    "batch_size": 256,
+    "max_epochs": 60,
+    "patience": 8,
+    "weight_decay": 1e-05,
+    "seed": 0,
+    "trained": true,
+    "n_inputs": 127,
+    "parameters": 10305,
+    "best_epoch": 56,
+    "epochs_run": 60
+  },
+  "evaluation": {
+    "unit": "best_of_three_match",
+    "seat_protocol": "alternating",
+    "matches_per_opponent": 50,
+    "opponents": [
+      "baseline",
+      "random",
+      "first"
+    ],
+    "seed": 0,
+    "engine_seeded": false
+  },
+  "environment": {
+    "python": "3.13.16",
+    "numpy": "2.4.6",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39"
+  },
+  "command": "python3 -m team_b.src.models.chelsi.train --model both --games 300 --matches 50 --seed 0",
+  "weights": "team_b/src/models/chelsi/weights/B-C2.json",
+  "artifact_hash": "sha256:6890d6195a3f9457c1d09d7a3dfc6ecfa9ed5f4936e720685a0edf3fbc9eb050"
+}

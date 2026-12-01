@@ -27,6 +27,7 @@ from team_b.src.adapter import read_deck, safe_agent
 from team_b.src.evaluation import outcomes_from_series, summarize_matches, write_experiment
 from team_b.src.models.chelsi import features as F
 from team_b.src.models.chelsi import model_1, model_2
+from team_b.scripts.evaluate import deck_hash as team_deck_hash
 
 TEAM_B = Path(__file__).resolve().parents[3]
 DECK = TEAM_B / "data" / "raw" / "deck_sample.csv"
@@ -122,7 +123,7 @@ def main() -> None:
     kinds = ["linear", "mlp"] if args.model == "both" else [args.model]
 
     deck = read_deck(DECK)
-    deck_hash = hashlib.sha256(DECK.read_bytes()).hexdigest()[:12]
+    deck_hash = team_deck_hash(deck)  # same hash of the card list as scripts/evaluate.py
     t0 = time.time()
     decisions = F.collect(args.games, deck, seed=args.seed)
     split = F.split_by_game(decisions, seed=args.seed)

@@ -1,0 +1,63 @@
+{
+  "experiment_id": "B-20261201-004911-B-C1",
+  "model_id": "B-C1",
+  "architecture": "Linear contextual card-action scorer",
+  "member": "Chelsi Shulamit Elthuri",
+  "commit": "4e8f0d6",
+  "schema_version": "chelsi-v1",
+  "option_features": "sadaf-v1 encode_option (59)",
+  "state_features": "chelsi-v1 context group + flags (12), crossed with option",
+  "target": "teacher_option_scores (heuristic-v1)",
+  "objective": "regression (MSE)",
+  "data": {
+    "source": "heuristic-v1 vs random self-play, both players' decisions",
+    "games": 300,
+    "split": "by whole game 70/15/15",
+    "split_seed": 0,
+    "sizes": {
+      "train": {
+        "games": 210,
+        "decisions": 6451,
+        "option_rows": 31967
+      },
+      "val": {
+        "games": 45,
+        "decisions": 1282,
+        "option_rows": 6347
+      },
+      "test": {
+        "games": 45,
+        "decisions": 1383,
+        "option_rows": 6821
+      }
+    },
+    "deck": "deck_sample.csv both sides",
+    "deck_hash": "3319d8cf41dd"
+  },
+  "model": {
+    "trained": true,
+    "l2": 0.01,
+    "n_features": 668,
+    "nonzero_weights": 118
+  },
+  "evaluation": {
+    "unit": "best_of_three_match",
+    "seat_protocol": "alternating",
+    "matches_per_opponent": 50,
+    "opponents": [
+      "baseline",
+      "random",
+      "first"
+    ],
+    "seed": 0,
+    "engine_seeded": false
+  },
+  "environment": {
+    "python": "3.13.16",
+    "numpy": "2.4.6",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39"
+  },
+  "command": "python3 -m team_b.src.models.chelsi.train --model both --games 300 --matches 50 --seed 0",
+  "weights": "team_b/src/models/chelsi/weights/B-C1.json",
+  "artifact_hash": "sha256:ccf11cc6c740e182d9d2372526230ab811c214f1a66d290b8b96a84e4c1f94e2"
+}

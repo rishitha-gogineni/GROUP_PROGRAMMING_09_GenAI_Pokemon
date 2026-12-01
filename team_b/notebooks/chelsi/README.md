@@ -2,12 +2,11 @@
 
 | Notebook | Status |
 | --- | --- |
-| `B-C_training_colab.ipynb` | Trains and evaluates B-C1 and B-C2 and builds both Kaggle archives. **Not yet executed.** |
+| `B-C_training_colab.ipynb` | Clean copy: trains and evaluates B-C1 and B-C2 and builds both Kaggle archives |
+| `B-C_training_colab_executed.ipynb` | Executed run `B-20261201-004911` (Colab CPU, Python 3.13, numpy 2.4.6, commit `4e8f0d6`) |
 
-Run it in a fresh Colab CPU runtime (Runtime > Run all) and upload the official competition ZIP
-when prompted. Then commit the executed copy here as `B-C_training_colab_executed.ipynb`, along with
-the files from the downloaded `chelsi_bc_results.zip` (weights, `experiments/chelsi/` and the
-`results.csv` rows). The `.tar.gz` archives stay out of git.
+To rerun, open the clean copy in a fresh Colab CPU runtime (Runtime > Run all) and upload the
+official competition ZIP when prompted.
 
 B-BASE (heuristic-v1) has no notebook. It was evaluated with
 `python3 -m team_b.scripts.evaluate` (see `team_b/experiments/chelsi/B-BASE/run_settings.json`).

@@ -1,0 +1,53 @@
+{
+  "experiment_id": "B-20261201-004911-B-C1",
+  "fit_seconds": 3.99,
+  "collect_seconds": 2.9,
+  "offline": {
+    "train": {
+      "decisions": 6451,
+      "option_rows": 31967,
+      "mse": 65.2796,
+      "top1_agreement": 0.8887
+    },
+    "val": {
+      "decisions": 1282,
+      "option_rows": 6347,
+      "mse": 71.5732,
+      "top1_agreement": 0.8853
+    },
+    "test": {
+      "decisions": 1383,
+      "option_rows": 6821,
+      "mse": 59.3947,
+      "top1_agreement": 0.885
+    }
+  },
+  "l2_search": [
+    {
+      "l2": 0.01,
+      "val_mse": 71.5732,
+      "val_top1_agreement": 0.8853
+    },
+    {
+      "l2": 0.1,
+      "val_mse": 71.5747,
+      "val_top1_agreement": 0.8853
+    },
+    {
+      "l2": 1.0,
+      "val_mse": 71.5912,
+      "val_top1_agreement": 0.8853
+    },
+    {
+      "l2": 10.0,
+      "val_mse": 71.8179,
+      "val_top1_agreement": 0.8853
+    },
+    {
+      "l2": 100.0,
+      "val_mse": 75.7158,
+      "val_top1_agreement": 0.8908
+    }
+  ],
+  "history": []
+}

@@ -1,0 +1,12 @@
+{
+  "team": "B",
+  "member": "Chelsi Shulamit Elthuri",
+  "model_id": "B-C2",
+  "commit": "4e8f0d6",
+  "artifact_hash": "sha256:8d33fdd35584dbca5ac6279f711354859e2773bed771140c98e50d1d4fffacfd",
+  "submission_id": null,
+  "submitted_at": null,
+  "validation_status": "packaged_not_uploaded",
+  "rating": null,
+  "notes": "Archive built and smoke-tested in Colab; Kaggle upload pending"
+}

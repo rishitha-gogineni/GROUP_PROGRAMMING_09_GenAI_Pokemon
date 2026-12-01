@@ -1,11 +1,12 @@
 # B-C2: Kaggle submission
 
-**Not uploaded yet.** The model is implemented but not trained.
+**Packaged, not uploaded yet.**
 
-After training, build the archive with
-`python3 -m team_b.src.models.chelsi.package --model mlp` (or the Colab notebook), upload
-`B-C2.tar.gz` to Kaggle, then add:
+- Archive `B-C2.tar.gz` was built and smoke-tested in Colab (10 games vs random, 0 invalid responses),
+  with `python3 -m team_b.src.models.chelsi.package --model mlp`.
+- Archive SHA-256: `8d33fdd35584dbca5ac6279f711354859e2773bed771140c98e50d1d4fffacfd`
+- Weights: `team_b/src/models/chelsi/weights/B-C2.json`, commit `4e8f0d6`
 
-- `submission.json`: submission ID, archive SHA-256, upload time, validation status and rating
-  with its observation time (also update the B-C2 row in `team_b/submissions/register.csv`)
-- a dated screenshot of the Kaggle submissions page
+After uploading, fill in the submission ID, upload time, validation status and rating in
+`submission.json` and in the B-C2 row of `team_b/submissions/register.csv`, and add a dated
+screenshot of the Kaggle submissions page.
