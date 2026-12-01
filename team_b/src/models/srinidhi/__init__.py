@@ -1,1 +1,1 @@
-"""Srinidhi Jaya Revanth Srirangarajapally: planned pair B-SR1 / B-SR2."""
+"""Team B replay extraction and behavior cloning."""
