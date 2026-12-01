@@ -1,3 +1,4 @@
+import unittest
 import torch
 
 from team_b.src.models.bhavyasree_ppo.action_selection import choose_action
@@ -85,6 +86,20 @@ def test_yes_and_no_remain_distinguishable_when_positions_are_swapped():
             ],
         }
     }
+
+def load_tests(loader, tests, pattern):
+    suite = unittest.TestSuite()
+
+    for name, test_function in sorted(globals().items()):
+        if name.startswith("test_") and callable(test_function):
+            suite.addTest(
+                unittest.FunctionTestCase(
+                    test_function,
+                    description=name,
+                )
+            )
+
+    return suite
 
     yes_no_vectors = encode_options(yes_no_observation)
     no_yes_vectors = encode_options(no_yes_observation)
