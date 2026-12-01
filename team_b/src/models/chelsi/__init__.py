@@ -1,1 +1,1 @@
-"""Chelsi Shulamit Elthuri: planned pair B-C1 / B-C2."""
+"""Chelsi Shulamit Elthuri: B-C1 linear contextual scorer / B-C2 small card-action MLP."""

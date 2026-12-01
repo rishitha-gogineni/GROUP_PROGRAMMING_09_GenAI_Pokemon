@@ -1,27 +1,66 @@
 {
   "member": "Chelsi Shulamit Elthuri",
   "team": "B",
-  "status": "planned",
+  "status": "trained_submitted",
   "models": [
     {
       "id": "B-C1",
       "architecture": "Linear contextual card-action scorer",
       "module": "model_1.py",
-      "objective": "Regress documented own-team heuristic scores with matched data and targets",
+      "objective": "Regress teacher_option_scores (heuristic-v1) with MSE; rank legal options",
       "planned_submission_day": 3,
-      "trained": false,
-      "submission_id": null
+      "trained": true,
+      "submission_id": "59183074",
+      "implemented": true,
+      "weights": "weights/B-C1.json",
+      "evidence": "team_b/experiments/chelsi/B-C1/",
+      "features": "668 = context group x option (sadaf-v1) + main-turn option-type x card-type / flags",
+      "experiment_id": "B-20261201-004911-B-C1",
+      "commit": "4e8f0d6",
+      "weights_sha256": "sha256:ccf11cc6c740e182d9d2372526230ab811c214f1a66d290b8b96a84e4c1f94e2",
+      "archive_sha256": "sha256:01d735e7b5d5441ab973df6fc48240630464931b793811abc27fc4af6da54e40",
+      "submitted_at": "2026-11-30T16:59-08:00 (approx.)",
+      "kaggle_validation": "complete",
+      "common_evaluation": {
+        "run_id": "20261201T013014Z_136e8cfc",
+        "macro_match_score_rate": 0.85,
+        "complete_and_valid": true,
+        "summary": "team_b/experiments/chelsi/B-C1/B-C1_comparison_summary.json"
+      }
     },
     {
       "id": "B-C2",
       "architecture": "Small card-action MLP",
       "module": "model_2.py",
-      "objective": "Regress documented own-team heuristic scores with matched data and targets",
+      "objective": "Regress teacher_option_scores (heuristic-v1) with MSE; rank legal options",
       "planned_submission_day": 4,
-      "trained": false,
-      "submission_id": null
+      "trained": true,
+      "submission_id": "59183145",
+      "implemented": true,
+      "weights": "weights/B-C2.json",
+      "evidence": "team_b/experiments/chelsi/B-C2/",
+      "features": "127 = sadaf-v1 state (68) + option (59), z-scored; hidden (64, 32) ReLU",
+      "experiment_id": "B-20261201-004911-B-C2",
+      "commit": "4e8f0d6",
+      "weights_sha256": "sha256:6890d6195a3f9457c1d09d7a3dfc6ecfa9ed5f4936e720685a0edf3fbc9eb050",
+      "archive_sha256": "sha256:8d33fdd35584dbca5ac6279f711354859e2773bed771140c98e50d1d4fffacfd",
+      "submitted_at": "2026-11-30T17:02-08:00 (approx.)",
+      "kaggle_validation": "complete",
+      "common_evaluation": {
+        "run_id": "20261201T013316Z_5ee8b3a1",
+        "macro_match_score_rate": 0.8417,
+        "complete_and_valid": true,
+        "summary": "team_b/experiments/chelsi/B-C2/B-C2_comparison_summary.json"
+      }
     }
   ],
-  "input_schema_version": "draft-v0",
-  "data_contract": null
+  "input_schema_version": "chelsi-v1 (option features sadaf-v1)",
+  "data_contract": "teacher_option_scores (heuristic-v1); heuristic-vs-random games split by whole game 70/15/15",
+  "baseline": {
+    "id": "B-BASE",
+    "source": "team_b/src/baseline.py",
+    "evidence": "team_b/experiments/chelsi/B-BASE/",
+    "submission": "team_b/submissions/chelsi/B-BASE/"
+  },
+  "commit_note": "Training and packaging ran at commit 4e8f0d6. That commit's message was later reworded on this branch, so it now appears as 0ee1cf8. The files are identical: both have git tree e46df228f3e04c4db56747f51d5d1018ad952a57."
 }
