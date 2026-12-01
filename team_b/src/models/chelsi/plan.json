@@ -1,7 +1,7 @@
 {
   "member": "Chelsi Shulamit Elthuri",
   "team": "B",
-  "status": "trained_evaluated_local",
+  "status": "trained_submitted",
   "models": [
     {
       "id": "B-C1",
@@ -18,7 +18,9 @@
       "experiment_id": "B-20261201-004911-B-C1",
       "commit": "4e8f0d6",
       "weights_sha256": "sha256:ccf11cc6c740e182d9d2372526230ab811c214f1a66d290b8b96a84e4c1f94e2",
-      "archive_sha256": "sha256:01d735e7b5d5441ab973df6fc48240630464931b793811abc27fc4af6da54e40"
+      "archive_sha256": "sha256:01d735e7b5d5441ab973df6fc48240630464931b793811abc27fc4af6da54e40",
+      "submitted_at": "2026-11-30T16:59-08:00 (approx.)",
+      "kaggle_validation": "complete"
     },
     {
       "id": "B-C2",
@@ -35,7 +37,9 @@
       "experiment_id": "B-20261201-004911-B-C2",
       "commit": "4e8f0d6",
       "weights_sha256": "sha256:6890d6195a3f9457c1d09d7a3dfc6ecfa9ed5f4936e720685a0edf3fbc9eb050",
-      "archive_sha256": "sha256:8d33fdd35584dbca5ac6279f711354859e2773bed771140c98e50d1d4fffacfd"
+      "archive_sha256": "sha256:8d33fdd35584dbca5ac6279f711354859e2773bed771140c98e50d1d4fffacfd",
+      "submitted_at": "2026-11-30T17:02-08:00 (approx.)",
+      "kaggle_validation": "complete"
     }
   ],
   "input_schema_version": "chelsi-v1 (option features sadaf-v1)",
