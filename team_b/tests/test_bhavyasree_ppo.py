@@ -1,7 +1,10 @@
 import unittest
 import torch
 
-from team_b.src.models.bhavyasree_ppo.action_selection import choose_action
+from team_b.src.models.bhavyasree_ppo.action_selection import (
+    _unordered_response_log_probability,
+    choose_action,
+)
 from team_b.src.models.bhavyasree_ppo.state_encoder import encode_options
 
 
@@ -18,7 +21,23 @@ class EqualLogitModel(torch.nn.Module):
         values = torch.zeros(batch_size)
 
         return logits, values
+def test_fourteen_of_seventeen_selection_is_tractable():
+    logits = torch.zeros(17)
+    selected = torch.arange(14)
 
+    log_probability = _unordered_response_log_probability(
+        logits,
+        selected,
+    )
+
+    probability = torch.exp(log_probability)
+
+    assert torch.isfinite(log_probability)
+    assert torch.isclose(
+        probability,
+        torch.tensor(1.0 / 680.0),
+        atol=1e-6,
+    )
 
 def test_two_of_two_options_have_probability_one():
     observation = {

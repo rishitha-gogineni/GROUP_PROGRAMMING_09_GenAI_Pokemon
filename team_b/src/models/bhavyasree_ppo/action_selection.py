@@ -1,64 +1,82 @@
 """Legal-action selection for Bhavya's PPO agents."""
 
-from itertools import permutations
+from __future__ import annotations
 
 import torch
 
-from .state_encoder import encode_state, encode_options
+from .state_encoder import encode_options, encode_state
 
 
 def _unordered_response_log_probability(logits, response):
+    """Compute the probability of an unordered selection tractably.
+
+    The simulator samples options without replacement, but the final response
+    is an unordered list. Dynamic programming sums the probabilities of all
+    valid orderings without enumerating factorially many permutations.
     """
-    Calculate the probability of an unordered response selected without
-    replacement.
+    if torch.is_tensor(response):
+        selected_indices = [int(i) for i in response.tolist()]
+    else:
+        selected_indices = [int(i) for i in response]
 
-    torch.multinomial samples an ordered sequence, but the game response
-    is treated as an unordered sorted list of option indices.
-    """
-    selected = [int(index) for index in response]
-    number_of_options = logits.numel()
+    k = len(selected_indices)
 
-    # Selecting every available option has probability exactly 1.
-    if len(selected) == 0 or len(selected) == number_of_options:
-        return logits.new_tensor(0.0)
+    if k == 0:
+        return logits.new_zeros(())
 
-    log_probabilities = torch.log_softmax(logits, dim=-1)
-    ordered_log_probabilities = []
+    probabilities = torch.softmax(logits, dim=-1)
 
-    for order in permutations(selected):
-        available = torch.ones(
-            number_of_options,
-            dtype=torch.bool,
+    selected_probabilities = probabilities[
+        torch.tensor(
+            selected_indices,
+            dtype=torch.long,
             device=logits.device,
         )
+    ]
 
-        order_log_probability = logits.new_tensor(0.0)
+    total_probability = probabilities.sum()
+    number_of_masks = 1 << k
 
-        for index in order:
-            denominator = torch.logsumexp(
-                log_probabilities[available],
-                dim=0,
-            )
+    dynamic_program = [
+        logits.new_zeros(())
+        for _ in range(number_of_masks)
+    ]
+    dynamic_program[0] = logits.new_ones(())
 
-            order_log_probability += (
-                log_probabilities[index] - denominator
-            )
+    for mask in range(number_of_masks):
+        if mask == number_of_masks - 1:
+            continue
 
-            available = available.clone()
-            available[index] = False
+        used_probability = logits.new_zeros(())
 
-        ordered_log_probabilities.append(order_log_probability)
+        for j in range(k):
+            if mask & (1 << j):
+                used_probability = (
+                    used_probability + selected_probabilities[j]
+                )
 
-    # Add probabilities of all possible sampling orders.
-    return torch.logsumexp(
-        torch.stack(ordered_log_probabilities),
-        dim=0,
+        denominator = total_probability - used_probability
+
+        for j in range(k):
+            if not (mask & (1 << j)):
+                next_mask = mask | (1 << j)
+
+                dynamic_program[next_mask] = (
+                    dynamic_program[next_mask]
+                    + dynamic_program[mask]
+                    * selected_probabilities[j]
+                    / denominator
+                )
+
+    final_probability = dynamic_program[-1].clamp_min(
+        torch.finfo(logits.dtype).tiny
     )
+
+    return torch.log(final_probability)
 
 
 def choose_action(model, observation, deterministic=False):
-    """
-    Select legal option indices.
+    """Select legal option indices.
 
     Returns:
         response: list[int]
@@ -91,8 +109,6 @@ def choose_action(model, observation, deterministic=False):
     logits = logits.squeeze(0)
     value = value.squeeze(0)
 
-    probabilities = torch.softmax(logits, dim=-1)
-
     minimum = int(select.get("minCount", 1))
     maximum = int(select.get("maxCount", 1))
 
@@ -108,20 +124,30 @@ def choose_action(model, observation, deterministic=False):
             logits,
             k=number_to_select,
         ).indices
+
+        # Deterministic evaluation does not need PPO probabilities.
+        selected_log_probability = torch.zeros(
+            (),
+            dtype=logits.dtype,
+            device=logits.device,
+        )
+
     else:
+        probabilities = torch.softmax(logits, dim=-1)
+
         selected = torch.multinomial(
             probabilities,
             num_samples=number_to_select,
             replacement=False,
         )
 
+        selected_log_probability = _unordered_response_log_probability(
+            logits,
+            selected,
+        )
+
     selected_indices = sorted(
         int(index) for index in selected.tolist()
-    )
-
-    selected_log_probability = _unordered_response_log_probability(
-        logits,
-        selected_indices,
     )
 
     return (
