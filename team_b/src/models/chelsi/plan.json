@@ -49,5 +49,6 @@
     "source": "team_b/src/baseline.py",
     "evidence": "team_b/experiments/chelsi/B-BASE/",
     "submission": "team_b/submissions/chelsi/B-BASE/"
-  }
+  },
+  "commit_note": "Training and packaging ran at commit 4e8f0d6. That commit's message was later reworded on this branch, so it now appears as 0ee1cf8. The files are identical: both have git tree e46df228f3e04c4db56747f51d5d1018ad952a57."
 }

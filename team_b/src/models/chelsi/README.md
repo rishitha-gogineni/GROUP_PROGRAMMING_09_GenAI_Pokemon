@@ -20,6 +20,9 @@ seedable, so reruns differ by a few matches.
 | B-C1 | 59.4 | 88.5% |
 | B-C2 | 14.5 | 95.4% |
 
+> **Commit note:** Training and packaging ran at commit 4e8f0d6. That commit's message was later reworded on this branch, so it now appears as 0ee1cf8. The files are identical: both have git tree e46df228f3e04c4db56747f51d5d1018ad952a57.
+> Check with `git rev-parse 0ee1cf8^{tree}`.
+
 **Findings:**
 - The MLP fits the teacher far better than the linear model (MSE 14.5 vs 59.4) and plays at least
   as well. Neither result separates from heuristic-v1, since both intervals include 50%. That is
