@@ -23,6 +23,22 @@ seedable, so reruns differ by a few matches.
 > **Commit note:** Training and packaging ran at commit 4e8f0d6. That commit's message was later reworded on this branch, so it now appears as 0ee1cf8. The files are identical: both have git tree e46df228f3e04c4db56747f51d5d1018ad952a57.
 > Check with `git rev-parse 0ee1cf8^{tree}`.
 
+### Group 9 common evaluation (30 Nov 2026)
+
+Team notebook `team_b/notebooks/06_Common_Agent_Evaluation.ipynb`, fresh Colab CPU session per
+agent, 40 BO3 matches against each of three reference policies. Both runs are complete and valid
+(0 invalid responses, 0 engine rejections) under the same protocol as B-SA1/B-SA2 (`b5071f21…`).
+Each archive hash matches the uploaded Kaggle archive.
+
+| ID | sample_random | first_options | last_options | Mean match score | ms / decision |
+| --- | --- | --- | --- | --- | --- |
+| B-C1 | 39–1 (95% CI 87.1–99.6%) | 23–17 (42.2–71.5%) | 40–0 (91.2–100%) | 0.850 | 0.43–0.57 |
+| B-C2 | 40–0 (91.2–100%) | 21–19 (37.5–67.1%) | 40–0 (91.2–100%) | 0.842 | 3.3–4.0 |
+
+For comparison, Sadaf's runs under the same protocol scored 0.842 (B-SA1) and 0.858 (B-SA2). All
+four learners are within two matches of each other out of 120, and every interval overlaps, so
+they are tied on this benchmark. `first_options` is the hardest reference for all of them.
+
 **Findings:**
 - The MLP fits the teacher far better than the linear model (MSE 14.5 vs 59.4) and plays at least
   as well. Neither result separates from heuristic-v1, since both intervals include 50%. That is
@@ -35,7 +51,8 @@ seedable, so reruns differ by a few matches.
 
 Evidence: `team_b/experiments/chelsi/B-C1|B-C2/` (run settings, training metrics with per-epoch
 history and L2 search, per-match outcomes), rows in `team_b/experiments/results.csv`, executed
-notebook `team_b/notebooks/chelsi/B-C_training_colab_executed.ipynb`.
+notebook `team_b/notebooks/chelsi/B-C_training_colab_executed.ipynb`; common evaluation in
+`<MODEL_ID>_comparison_summary.csv/.json` and `notebooks/chelsi/06_Common_Agent_Evaluation_<MODEL_ID>_executed.ipynb`.
 
 ## Approach
 
@@ -108,4 +125,3 @@ python3 -m team_b.src.models.chelsi.package --model mlp      # B-C2
 ## Remaining
 
 - Add later Kaggle ratings as dated observations in `submissions/chelsi/` and `register.csv`.
-- Run both archives through the common evaluation notebook (`06_Common_Agent_Evaluation.ipynb`).
