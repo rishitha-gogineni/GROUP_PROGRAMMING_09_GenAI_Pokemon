@@ -106,4 +106,4 @@ python3 -m team_b.src.models.chelsi.package --model mlp      # B-C2
 
 - Add later Kaggle ratings as dated observations in `submissions/chelsi/` and `register.csv`.
 - Run both archives through the common evaluation notebook (`06_Common_Agent_Evaluation.ipynb`).
-- B-BASE: add the Kaggle submission ID and a screenshot to `submissions/chelsi/B-BASE/`.
+- B-BASE (Kaggle submission 58737214): add a dated screenshot to `submissions/chelsi/B-BASE/`.

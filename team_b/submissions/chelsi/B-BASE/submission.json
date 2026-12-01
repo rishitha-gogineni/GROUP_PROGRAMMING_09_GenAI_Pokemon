@@ -5,13 +5,13 @@
   "planned_day": "2",
   "commit": "c3b5bb4",
   "artifact_hash": "sha256:633d89ae92d780df39df4a5a02d5336f9922ba934c6a38f43ea0d90d050661b9",
-  "submission_id": "",
+  "submission_id": "58737214",
   "submitted_at": "2026-11-22T18:57Z (approx.)",
   "validation_status": "complete",
   "rating": "600.0",
   "rating_observed_at": "2026-11-22T18:59Z",
   "rating_uncertainty": "",
-  "evidence_path": "evidence/team_b/baseline/",
+  "evidence_path": "team_b/submissions/chelsi/B-BASE/",
   "error_log": "",
-  "notes": "heuristic-v1 + sample deck; Kaggle user Chelsi512; 600.0 is the initial rating shown 2 min after upload, not a settled score; submission ID to be filled from Kaggle"
+  "notes": "heuristic-v1 + sample deck; Kaggle user Chelsi512; 600.0 is the initial rating shown 2 min after upload, not a settled score"
 }
