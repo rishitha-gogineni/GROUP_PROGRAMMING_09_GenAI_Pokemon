@@ -1,0 +1,5 @@
+bot,opponent,matches_requested,matches_completed,matches_played,wins,losses,draws,win_rate,error_matches,invalid_actions,fallbacks,games,aborted_games,wilson95_lower,wilson95_upper,total_seconds
+B-B1/shared_ppo,first,50,50,50,27,23,0,0.54,0,0,0,131,0,0.404,0.6703,2.667242807001003
+B-B1/shared_ppo,random,50,50,50,50,0,0,1.0,0,0,0,119,0,0.9286,1.0,2.9206817290005347
+B-B2/separate_ppo,first,50,50,50,5,45,0,0.1,0,0,0,119,0,0.0435,0.2136,4.92152010899963
+B-B2/separate_ppo,random,50,50,50,1,49,0,0.02,0,0,0,106,0,0.0035,0.105,5.006790499001909
